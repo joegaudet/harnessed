@@ -14,7 +14,7 @@
     "@harnessed-ts/testcafe": "workspace:*",
     "@types/node": "^26.6.5",
     "start-server-and-test": "^3.0.12",
-    "testcafe": "^3.7.6",
+    "testcafe": "^3.7.8",
     "typescript": "^6.0.3"
   }
 }

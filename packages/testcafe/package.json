@@ -77,7 +77,7 @@
     "access": "public"
   },
   "devDependencies": {
-    "testcafe": "^3.7.6",
+    "testcafe": "^3.7.8",
     "vitest": "^5.0.3"
   }
 }
