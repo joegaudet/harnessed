@@ -19,6 +19,8 @@ export default tseslint.config(
       'examples/**',
       // The guide app, like a test-app: Ember tooling and its own `typecheck`.
       'docs-app/**',
+      // The Ember Workbench footer kit: a copy, checked by scripts/workbench-footer.test.mjs.
+      'scripts/workbench-footer/**',
     ],
   },
   js.configs.recommended,
