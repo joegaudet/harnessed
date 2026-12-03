@@ -753,6 +753,11 @@ ArkType) validates a body with `.withBody(schema)` or a reply with `.returns(sch
 one under Playwright and Puppeteer. `api.useMsw(handlers)` runs existing MSW
 handlers through any runner.
 
+**Generated API harnesses and factories.** [Millwork codegen](https://joegaudet.com/millwork/codegen/)
+reads an OpenAPI, JSON:API or GraphQL contract and writes the `ApiHarness` classes, a
+`defineFactory` for each type and the `MockState` type. Then a test needs one line:
+`await api.use(...harnesses)`. The guide has the full example.
+
 **End mocks after each test** with `resetMocks()` — interception stops, and
 anything left unverified fails the test. Within a test, `api.reset()` clears
 handlers and keeps intercepting.
