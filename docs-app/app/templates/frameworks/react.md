@@ -10,11 +10,12 @@ runs the catalog against it.
 import { render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { dom } from '@harnessed-ts/dom'
+import '@harnessed-ts/should/register' // once, in the test setup file
 
 render(<LoginForm />)
 const form = new LoginFormHarness(dom({ user: userEvent.setup() }))
 await form.signInAs('ada@example.com', 'hunter2')
-expect(await form.error()).toBeNull()
+await form.error.should.be.null()
 ```
 
 ```ts
@@ -23,7 +24,7 @@ import { pw } from '@harnessed-ts/playwright'
 
 const form = new LoginFormHarness(pw(page))
 await form.signInAs('ada@example.com', 'hunter2')
-await expect(form).toBeAbsent()
+await form.should.be.absent()
 ```
 
 ## Where React runs

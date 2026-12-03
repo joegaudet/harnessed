@@ -1,7 +1,7 @@
 # TestCafe
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/testcafe testcafe typescript
+npm i -D @harnessed-ts/core @harnessed-ts/testcafe @harnessed-ts/should testcafe typescript
 ```
 
 Build the env from the test's controller — the `t` the test function is
@@ -10,6 +10,7 @@ is refused. There is nothing else to wire: the driver installs the shared
 resolver in each page the first time a harness touches it.
 
 ```ts
+import '@harnessed-ts/should/register'
 import { testcafe } from '@harnessed-ts/testcafe'
 
 fixture('checkout').page('http://localhost:3000/cart')
@@ -17,8 +18,8 @@ fixture('checkout').page('http://localhost:3000/cart')
 test('applies a coupon', async t => {
   const cart = new CartPage(testcafe(t, { baseUrl: 'http://localhost:3000' }))
   await cart.coupon.apply('SAVE10')
-  await t.expect(await cart.total.text()).eql('$90.00')
-  await t.expect(await cart.coupon.errorText()).eql(null)
+  await cart.total.should.readAs('$90.00')
+  await cart.coupon.errorText.should.be.null()
 })
 ```
 
