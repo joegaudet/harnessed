@@ -1,5 +1,11 @@
 import { createRequire } from 'node:module'
-import { configure, harnessMatchers, Query, resetConfig } from '@harnessed-ts/core'
+import {
+  configure,
+  harnessMatchers,
+  Query,
+  registerAssertionReporter,
+  resetConfig,
+} from '@harnessed-ts/core'
 import type * as Core from '@harnessed-ts/core'
 import { afterEach, describe, expect, it } from 'vitest'
 import '../src/register'
@@ -12,6 +18,7 @@ import { clearError, failure, FormHarness, FULL_FORM, show } from './helpers'
 afterEach(() => {
   document.body.innerHTML = ''
   resetConfig()
+  registerAssertionReporter(undefined)
 })
 
 describe('value assertions on a harness method', () => {
@@ -338,5 +345,36 @@ describe('two copies of core', () => {
       'should',
     )?.get?.call(form.errorLine)
     await (should as TargetAssertion).be.absent()
+  })
+})
+
+describe('the assertion reporter', () => {
+  it('gets each check that passes, once, with what it read', async () => {
+    const seen: { message: string; actual: unknown; expected: unknown }[] = []
+    registerAssertionReporter(passed => seen.push(passed))
+    const form = show(FULL_FORM)
+    await form.attempts.should.equal(3)
+    await form.error.should.not.be.null()
+    expect(seen).toHaveLength(2)
+    expect(seen[0]).toMatchObject({ actual: 3, expected: 3 })
+    expect(seen[0]?.message).toMatch(/FormHarness\.attempts\(\)/)
+  })
+
+  it('does not get a check that fails: that one still throws', async () => {
+    const seen: unknown[] = []
+    registerAssertionReporter(passed => seen.push(passed))
+    const form = show(FULL_FORM)
+    expect(await failure(() => form.attempts.should.equal(4))).toMatch(/to equal 4/)
+    expect(seen).toEqual([])
+  })
+
+  it('gets a retried check once, when it passes', async () => {
+    configure({ retryAssertions: true, defaultTimeout: 1_000 })
+    const seen: unknown[] = []
+    registerAssertionReporter(passed => seen.push(passed))
+    const form = show('')
+    setTimeout(() => show(FULL_FORM), 50)
+    await form.error.should.not.be.null()
+    expect(seen).toHaveLength(1)
   })
 })

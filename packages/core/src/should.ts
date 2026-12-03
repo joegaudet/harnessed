@@ -93,3 +93,30 @@ export function defineShould(prototype: object): void {
     },
   })
 }
+
+/** A `.should` check that passed: what it said, what it read, and what it expected. */
+export interface PassedAssertion {
+  message: string
+  actual: unknown
+  expected: unknown
+}
+
+/** Gets each `.should` check that passes. See `registerAssertionReporter`. */
+export type AssertionReporter = (passed: PassedAssertion) => void
+
+/**
+ * Tells a runner about each `.should` check that passes, so that the runner
+ * counts it as an assertion. `@harnessed-ts/qunit`'s `install` uses it: QUnit
+ * fails a test that makes no assertion. A check that fails still throws.
+ * `undefined` removes the reporter.
+ */
+export function registerAssertionReporter(report: AssertionReporter | undefined): void {
+  globals().reportAssertion = report
+}
+
+/** Gives a passed check to the registered reporter, if there is one. */
+export function reportPassed(passed: PassedAssertion): void {
+  const slot = globals()
+  const report = Object.hasOwn(slot, 'reportAssertion') ? slot.reportAssertion : undefined
+  report?.(passed)
+}

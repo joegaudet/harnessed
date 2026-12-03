@@ -40,7 +40,10 @@ Classic and Embroider + Vite builds, Ember 5.12 and later.
 **Should style**, under ember-qunit, ember-exam and Vitest browser mode alike:
 `npm i -D @harnessed-ts/should` and import `@harnessed-ts/should/register` in
 `tests/test-helper.ts`, beside `install(QUnit)`. A failed assertion throws, which
-QUnit and Vitest both report as a failure:
+QUnit and Vitest both report as a failure. Under QUnit, `install(QUnit)` also
+counts each passed check as an assertion, so a test that has only `.should`
+checks meets QUnit's rule that a test makes at least one assertion. A test
+that calls `assert.expect(n)` keeps its own count:
 
 ```ts
 await form.errorText.should.be.null()

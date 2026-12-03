@@ -1,4 +1,4 @@
-import { harnessMatchers } from '@harnessed-ts/core'
+import { harnessMatchers, registerAssertionReporter } from '@harnessed-ts/core'
 import type { Assertable, MatcherResult } from '@harnessed-ts/core'
 import { mockMatchers } from '@harnessed-ts/mock'
 import type { RequestExpectation, Requested } from '@harnessed-ts/mock'
@@ -47,6 +47,8 @@ interface PushResult {
 /** The slice of the QUnit global `install` needs. */
 export interface QUnitLike {
   assert: object
+  /** The running test. A `.should` check that passes reports to its `assert`. */
+  config?: { current?: { assert: PushResult; expected?: number | null } | null }
 }
 
 function reporter(assert: PushResult) {
@@ -112,6 +114,13 @@ function requestChecks(assert: PushResult, subject: Requested): RequestAssertion
  * ```
  */
 export function install(qunit: QUnitLike): void {
+  // QUnit fails a test that makes no assertion, so each passed `.should` check
+  // counts as one. A test that sets its own count with `assert.expect(n)` keeps it.
+  registerAssertionReporter(passed => {
+    const test = qunit.config?.current
+    if (test == null || (test.expected ?? null) !== null) return
+    test.assert.pushResult({ result: true, ...passed })
+  })
   Object.defineProperty(qunit.assert, 'harness', {
     configurable: true,
     writable: true,

@@ -6,7 +6,9 @@ import {
   Harness,
   testId,
   Query,
+  registerAssertionReporter,
   registerHarnessWrapper,
+  reportPassed,
   registerShould,
   resetConfig,
   ScopedHarness,
@@ -26,6 +28,7 @@ function readShould(prototype: object, subject: object): unknown {
 afterEach(() => {
   globals().should = undefined
   globals().wrapHarness = undefined
+  registerAssertionReporter(undefined)
   resetConfig()
 })
 
@@ -87,5 +90,26 @@ describe('should slot', () => {
     expect(wrapped).toEqual([form])
     expect(wrapped[0]).toBe(form)
     expect(form).toBeInstanceOf(Form)
+  })
+})
+
+/**
+ * QUnit fails a test that reports no assertion. A runner adapter registers a
+ * reporter, and `.should` tells it about each check that passes.
+ */
+describe('assertion reporter slot', () => {
+  it('gives each passed check to the registered reporter', () => {
+    const seen: unknown[] = []
+    registerAssertionReporter(passed => seen.push(passed))
+    reportPassed({ message: 'expected 1 to equal 1', actual: 1, expected: 1 })
+    expect(seen).toEqual([{ message: 'expected 1 to equal 1', actual: 1, expected: 1 }])
+  })
+
+  it('does nothing when no reporter is registered, or after it is removed', () => {
+    const seen: unknown[] = []
+    registerAssertionReporter(passed => seen.push(passed))
+    registerAssertionReporter(undefined)
+    reportPassed({ message: 'm', actual: 1, expected: 1 })
+    expect(seen).toEqual([])
   })
 })

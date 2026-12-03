@@ -29,4 +29,12 @@ Each takes a target or a harness, is async (await it), reports through
 that replaces the default. The default messages are the same ones the Vitest,
 Playwright and Chai assertions use.
 
+`install(QUnit)` also counts each passed `.should` check from
+[`@harnessed-ts/should`](https://github.com/joegaudet/harnessed/tree/main/packages/should#readme)
+as an assertion of the running test. QUnit fails a test that makes no
+assertion, so a test that has only `.should` checks needs this. A test that
+sets its own count with `assert.expect(n)` keeps that count: its `.should`
+checks do not count. A failed
+`.should` check throws, and QUnit reports it as a failure.
+
 MIT © Joe Gaudet, Jay Seo
