@@ -64,17 +64,11 @@
       <div class="container hero">
         <div class="hero-copy">
           <p class="eyebrow">Test harnesses for components and pages</p>
-          <h1>
-            Write the harness once. Run it under
-            <span class="gradient-text">every runner</span
-            ><a href="#fine-print" class="asterisk" aria-label="Fine print">*</a>.
-          </h1>
+          <h1>Test harnesses for <span class="gradient-text">unit and end-to-end tests</span>.</h1>
           <p class="hero-sub">
-            Like page objects, but for components too. One harness API for Testing Library,
-            node:test, Bun, Playwright, Cypress, WebdriverIO, Nightwatch, Vitest browser mode,
-            Puppeteer, TestCafe, Ember and Angular, over React, Vue, Solid and Svelte alike, with
-            Gherkin on top and Storybook play functions beside. The same class drives a fast jsdom
-            unit test, a story, and a real-browser end-to-end test.
+            A harness is a page object for a component. The same class drives a jsdom unit test, a
+            Storybook story and a Playwright or Cypress test. It works with 12 runners, and with
+            Ember, React, Angular, Vue, Solid and Svelte.
           </p>
           <div class="hero-actions">
             <a href="guide/getting-started/installation.md" role="button">Get started</a>
@@ -267,7 +261,7 @@
     <main class="container">
       <section id="features">
         <p class="eyebrow">Why harnessed</p>
-        <h2>One API across the whole test pyramid</h2>
+        <h2>One API for each level of test</h2>
         <div class="features">
           <article>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -363,10 +357,10 @@ await form.error.should.be.null()</code></pre>
 
       <section id="mocking">
         <p class="eyebrow">Mocking</p>
-        <h2>Mock the API once, under every runner</h2>
+        <h2>One API mock for each runner</h2>
         <p>
           <code>@harnessed-ts/mock</code> describes the backend a test needs, and each driver
-          intercepts requests its own way — <code>page.route</code> under Playwright,
+          intercepts requests its own way: <code>page.route</code> under Playwright,
           <code>cy.intercept</code> under Cypress, <code>fetch</code> and XHR patched in the page
           under Testing Library, Ember and Storybook. The same handlers, held to the same
           conformance catalog, under every runner.
@@ -418,7 +412,7 @@ expect(await profile.error()).toBe('500')</code></pre>
 
       <section id="see-it-run">
         <p class="eyebrow">In action</p>
-        <h2>One demo, five environments</h2>
+        <h2>The same demo in five runners</h2>
         <p>
           The same <code>demo()</code> function and harness classes, recorded under each runner
           against a React app and its Ember port. CI runs this demo on every pull request.
