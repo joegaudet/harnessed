@@ -36,11 +36,19 @@ export { ScopedHarness } from './scoped-harness'
 export {
   attachShould,
   markWrapped,
+  registerAssertionReporter,
   registerHarnessWrapper,
   registerShould,
+  reportPassed,
   unwrapMethod,
 } from './should'
-export type { AttachShould, HarnessWrapper, ShouldFactory } from './should'
+export type {
+  AssertionReporter,
+  AttachShould,
+  HarnessWrapper,
+  PassedAssertion,
+  ShouldFactory,
+} from './should'
 export type { ChildHarnessOptions, ScopedHarnessConstructor } from './scoped-harness'
 export type { BoundingBox, WaitOptions, WaitState } from './query'
 export {

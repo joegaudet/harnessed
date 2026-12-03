@@ -1,4 +1,4 @@
-import { createQuery, testId } from '@harnessed-ts/core'
+import { createQuery, registerAssertionReporter, reportPassed, testId } from '@harnessed-ts/core'
 import type { Assertable, Query } from '@harnessed-ts/core'
 import { dom } from '@harnessed-ts/dom'
 import userEvent from '@testing-library/user-event'
@@ -140,5 +140,46 @@ describe('assert.requests', () => {
     expect(pushed[0]!.message).toMatch(
       /but it got:\n {2}POST http:\/\/x\/api\/orders \{"sku":"A1"\}/,
     )
+  })
+})
+
+/**
+ * QUnit fails a test with no assertion, and a `.should` check does not call
+ * `assert` itself. `install` registers a reporter that counts each passed
+ * `.should` check in the test that runs it.
+ */
+describe('should checks in QUnit', () => {
+  afterEach(() => registerAssertionReporter(undefined))
+
+  it('pushes a passed result to the current test for each passed should check', () => {
+    const assert = assertion()
+    const fake = { assert: Object.create(QUnit.assert) as object, config: { current: { assert } } }
+    install(fake)
+    reportPassed({ message: 'expected FormHarness.attempts() to equal 3', actual: 3, expected: 3 })
+    expect(pushed).toEqual([
+      {
+        result: true,
+        actual: 3,
+        expected: 3,
+        message: 'expected FormHarness.attempts() to equal 3',
+      },
+    ])
+  })
+
+  it('leaves a test that sets its own count with assert.expect alone', () => {
+    const assert = assertion()
+    install({
+      assert: Object.create(QUnit.assert) as object,
+      config: { current: { assert, expected: 0 } },
+    })
+    reportPassed({ message: 'm', actual: 1, expected: 1 })
+    expect(pushed).toEqual([])
+  })
+
+  it('pushes nothing when no test runs', () => {
+    assertion()
+    install({ assert: Object.create(QUnit.assert) as object, config: { current: null } })
+    reportPassed({ message: 'm', actual: 1, expected: 1 })
+    expect(pushed).toEqual([])
   })
 })

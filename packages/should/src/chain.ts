@@ -1,4 +1,4 @@
-import { getConfig } from '@harnessed-ts/core'
+import { getConfig, reportPassed } from '@harnessed-ts/core'
 import type { Assertable, MatcherResult } from '@harnessed-ts/core'
 import { AssertionError } from './error'
 import { show } from './format'
@@ -112,7 +112,14 @@ async function settle(attempt: () => Promise<Attempt>, negate: boolean): Promise
     let failure: unknown
     try {
       const outcome = await attempt()
-      if (outcome.pass !== negate) return
+      if (outcome.pass !== negate) {
+        reportPassed({
+          message: outcome.message(),
+          actual: outcome.actual,
+          expected: outcome.expected,
+        })
+        return
+      }
       failure = new AssertionError(outcome.message(), {
         actual: outcome.actual,
         expected: outcome.expected,

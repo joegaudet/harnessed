@@ -45,7 +45,9 @@ again on each attempt.
   would hide. Only `harness.should` and `query.should` are typed then.
 
 A failure throws an `AssertionError` carrying `actual` and `expected`, so the
-runner shows a diff. With `retryAssertions` on (`configure({ retryAssertions: true })`
+runner shows a diff. Under QUnit, call `install(QUnit)` from `@harnessed-ts/qunit` in the
+test setup: it counts each passed check as an assertion, because QUnit fails a
+test that makes no assertion. With `retryAssertions` on (`configure({ retryAssertions: true })`
 from `@harnessed-ts/core`), an assertion reads again until it passes or
 `defaultTimeout` runs out. `@harnessed-ts/cypress/support` turns it on, to match
 Cypress's own `.should`.

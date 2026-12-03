@@ -21,7 +21,7 @@ export const DEFAULT_RUNTIME_CONFIG: Readonly<RuntimeConfig> = Object.freeze({
 import type { RuntimeConfig } from './config'
 import type { HarnessOptions } from './host-meta'
 import type { BeforeNavigate, Navigation, QueryFactory } from './registry'
-import type { HarnessWrapper, ShouldFactory } from './should'
+import type { AssertionReporter, HarnessWrapper, ShouldFactory } from './should'
 
 const SLOT = Symbol.for('harnessed.globals.v1')
 
@@ -38,6 +38,8 @@ export interface HarnessedGlobals {
   should?: ShouldFactory | undefined
   /** What every harness constructor returns instead of itself. See `registerHarnessWrapper`. */
   wrapHarness?: HarnessWrapper | undefined
+  /** Gets each `.should` check that passes. See `registerAssertionReporter`. */
+  reportAssertion?: AssertionReporter | undefined
 }
 
 interface GlobalCarrier {

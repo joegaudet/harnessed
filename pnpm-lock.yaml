@@ -1382,6 +1382,9 @@ importers:
       '@harnessed-ts/qunit':
         specifier: workspace:^
         version: link:../../packages/qunit
+      '@harnessed-ts/should':
+        specifier: workspace:^
+        version: link:../../packages/should
       '@mswjs/interceptors':
         specifier: ^0.45.10
         version: 0.45.10(supports-color@11.0.0)
