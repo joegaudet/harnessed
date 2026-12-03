@@ -1,7 +1,7 @@
 # Storybook
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/storybook @testing-library/dom @testing-library/user-event
+npm i -D @harnessed-ts/core @harnessed-ts/storybook @harnessed-ts/should @testing-library/dom @testing-library/user-event
 ```
 
 Storybook 9 or later. One line in the preview puts a harness in every play
@@ -10,6 +10,7 @@ function:
 ```ts
 // .storybook/preview.ts
 import { harnessed } from '@harnessed-ts/storybook'
+import '@harnessed-ts/should/register'
 export default { ...harnessed() } satisfies Preview
 ```
 
@@ -36,7 +37,7 @@ type Story = WithHarness<StoryObj<typeof meta>, LoginFormHarness>
 export const WrongPassword: Story = {
   play: async ({ harness }) => {
     await harness.signInAs('ada@example.com', 'guess')
-    await expect(await harness.error()).toBe('Wrong password')
+    await harness.error.should.equal('Wrong password')
   },
 }
 ```
@@ -44,17 +45,8 @@ export const WrongPassword: Story = {
 Storybook's Vitest addon runs those play functions as tests, and portable
 stories (`composeStories`) run them anywhere else, with no extra setup.
 
-**Should style:** import `@harnessed-ts/should/register` in `.storybook/preview.ts`,
-and a play function can assert on the harness directly:
-
-```tsx
-play: async ({ harness }) => {
-  await harness.signInAs('ada@example.com', 'guess')
-  await harness.error.should.equal('Wrong password')
-}
-```
-
-See [Should assertions](../writing-harnesses/should-assertions.md).
+The `@harnessed-ts/should/register` import in the preview puts `.should` on each harness
+method. See [Should assertions](../writing-harnesses/should-assertions.md).
 
 **Stories as fixtures.** `StoryPage` (`@harnessed-ts/storybook/page`) opens a
 story by URL from any runner that can navigate (Playwright, WebdriverIO,

@@ -6,6 +6,7 @@ and frames mean exactly what they mean under the Testing Library driver;
 TestCafe performs the clicks and the typing.
 
 ```ts
+import '@harnessed-ts/should/register' // .should, from @harnessed-ts/should
 import { testcafe } from '@harnessed-ts/testcafe'
 
 fixture('login').page('http://localhost:3000/login')
@@ -14,7 +15,7 @@ test('signs in', async t => {
   const form = new LoginFormHarness(testcafe(t))
   await form.fillIn({ email: 'ada@example.com', password: 'hopper' })
   await form.submit()
-  await t.expect(await form.errorText()).eql(null)
+  await form.errorText.should.be.null()
 })
 ```
 

@@ -7,6 +7,7 @@ any runner that can navigate.
 ```ts
 // .storybook/preview.ts
 import { harnessed } from '@harnessed-ts/storybook'
+import '@harnessed-ts/should/register' // .should, from @harnessed-ts/should
 export default { ...harnessed() } satisfies Preview
 ```
 
@@ -23,7 +24,7 @@ type Story = WithHarness<StoryObj<typeof meta>, LoginFormHarness>
 export const WrongPassword: Story = {
   play: async ({ harness }) => {
     await harness.signInAs('ada@example.com', 'guess')
-    await expect(await harness.error()).toBe('Wrong password')
+    await harness.error.should.equal('Wrong password')
   },
 }
 ```

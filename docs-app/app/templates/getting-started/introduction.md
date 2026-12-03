@@ -32,16 +32,18 @@ class LoginFormHarness extends ComponentHarness {
 ```
 
 ```ts
+import '@harnessed-ts/should/register' // once, in the test setup file
+
 // jsdom, via Testing Library
 render(<LoginForm />)
 const form = new LoginFormHarness(dom({ user: userEvent.setup() }))
 await form.signInAs('ada@example.com', 'hunter2')
-expect(await form.error()).toBeNull()
+await form.error.should.be.null()
 
 // a real browser, via Playwright — the same harness class
 const form = new LoginFormHarness(pw(page))
 await form.signInAs('ada@example.com', 'hunter2')
-await expect(form).toBeAbsent()
+await form.should.be.absent()
 ```
 
 ## Why

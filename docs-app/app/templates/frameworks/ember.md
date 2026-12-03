@@ -1,7 +1,7 @@
 # Ember
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit
+npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @harnessed-ts/should
 npm i -D @testing-library/dom @testing-library/user-event
 npm i -D @babel/plugin-proposal-decorators @babel/plugin-transform-typescript @babel/plugin-transform-class-static-block
 ```
@@ -15,13 +15,14 @@ the Testing Library driver. Every interaction returns once the app has settled.
 ```ts
 // tests/test-helper.ts
 import { install } from '@harnessed-ts/qunit'
+import '@harnessed-ts/should/register'
 install(QUnit)
 
 // a rendering test
 await render(<template><LoginForm /></template>)
 const form = new LoginFormHarness(ember())
 await form.signInAs('ada@example.com', 'hunter2')
-await assert.harness(form.error).isAbsent()
+await form.error.should.be.null()
 
 // an application test: goto() drives the router
 const checkout = new CheckoutPage(ember())

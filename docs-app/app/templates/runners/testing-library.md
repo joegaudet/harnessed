@@ -1,7 +1,7 @@
 # Testing Library
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/dom @testing-library/dom @testing-library/user-event
+npm i -D @harnessed-ts/core @harnessed-ts/dom @harnessed-ts/should @testing-library/dom @testing-library/user-event
 ```
 
 Render with your framework's Testing Library, then build the env from a
@@ -11,12 +11,13 @@ shared resolver:
 ```tsx
 import { dom } from '@harnessed-ts/dom'
 import '@harnessed-ts/dom/matchers' // toBeAbsent, toBeSelected, toReadAs
+import '@harnessed-ts/should/register' // .should on each harness
 import userEvent from '@testing-library/user-event'
 
 const { baseElement } = render(<LoginForm />)
 const form = new LoginFormHarness(dom({ user: userEvent.setup(), container: baseElement }))
 await form.signInAs('ada@example.com', 'hunter2')
-expect(await form.error()).toBeNull()
+await form.error.should.be.null()
 ```
 
 `container` scopes queries to one render; the default is `document.body`, where

@@ -53,7 +53,6 @@ per-scenario, so it cannot leak:
 ```ts
 import { withWorld } from '@harnessed-ts/gherkin/playwright-bdd'
 import { pw } from '@harnessed-ts/playwright'
-import { expect } from '@playwright/test'
 import { createBdd, test as base } from 'playwright-bdd'
 import { pages } from './pages'
 
@@ -65,7 +64,7 @@ When('I open the {page} page', async ({ page, world }, name: 'checkout') => {
   await world.checkout.goto()
 })
 Then('the total is {string}', async ({ world }, total: string) => {
-  expect(await world.checkout!.total()).toBe(total)
+  await world.checkout!.total.should.equal(total)
 })
 ```
 
@@ -162,7 +161,7 @@ export default function (assert: Assert) {
       await world.checkout.goto()
     })
     .then('the total is "$total"', async ({ world }, total: string) => {
-      assert.strictEqual(await world.checkout?.total(), total)
+      await world.checkout!.total.should.equal(total)
     })
   return steps.library
 }

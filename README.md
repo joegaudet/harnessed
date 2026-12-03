@@ -34,16 +34,18 @@ class LoginFormHarness extends ComponentHarness {
 ```
 
 ```ts
+import '@harnessed-ts/should/register' // once, in the test setup file
+
 // jsdom, via Testing Library
 render(<LoginForm />)
 const form = new LoginFormHarness(dom({ user: userEvent.setup() }))
 await form.signInAs('ada@example.com', 'hunter2')
-expect(await form.error()).toBeNull()
+await form.error.should.be.null()
 
 // a real browser, via Playwright — the same harness class
 const form = new LoginFormHarness(pw(page))
 await form.signInAs('ada@example.com', 'hunter2')
-await expect(form).toBeAbsent()
+await form.should.be.absent()
 ```
 
 Inspired by [Angular CDK Component Harnesses][cdk],
@@ -773,7 +775,7 @@ handlers and keeps intercepting.
 ## Using with Testing Library
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/dom @testing-library/dom @testing-library/user-event
+npm i -D @harnessed-ts/core @harnessed-ts/dom @harnessed-ts/should @testing-library/dom @testing-library/user-event
 ```
 
 Render with your framework's Testing Library, then build the env from a
@@ -783,12 +785,13 @@ shared resolver:
 ```tsx
 import { dom } from '@harnessed-ts/dom'
 import '@harnessed-ts/dom/matchers' // toBeAbsent, toBeSelected, toReadAs
+import '@harnessed-ts/should/register' // .should on each harness
 import userEvent from '@testing-library/user-event'
 
 const { baseElement } = render(<LoginForm />)
 const form = new LoginFormHarness(dom({ user: userEvent.setup(), container: baseElement }))
 await form.signInAs('ada@example.com', 'hunter2')
-expect(await form.error()).toBeNull()
+await form.error.should.be.null()
 ```
 
 `container` scopes queries to one render; the default is `document.body`, where
@@ -1150,7 +1153,7 @@ suite, see [Using with Gherkin](#using-with-gherkin); for a backend-free suite,
 ## Using with Ember
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit
+npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @harnessed-ts/should
 npm i -D @testing-library/dom @testing-library/user-event
 npm i -D @babel/plugin-proposal-decorators @babel/plugin-transform-typescript @babel/plugin-transform-class-static-block
 ```
@@ -1164,13 +1167,14 @@ the Testing Library driver. Every interaction returns once the app has settled.
 ```ts
 // tests/test-helper.ts
 import { install } from '@harnessed-ts/qunit'
+import '@harnessed-ts/should/register'
 install(QUnit)
 
 // a rendering test
 await render(<template><LoginForm /></template>)
 const form = new LoginFormHarness(ember())
 await form.signInAs('ada@example.com', 'hunter2')
-await assert.harness(form.error).isAbsent()
+await form.error.should.be.null()
 
 // an application test: goto() drives the router
 const checkout = new CheckoutPage(ember())
@@ -1329,7 +1333,7 @@ is also registered as a preload script, so later documents start with it), and
 ## Using with Vitest browser mode
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/vitest-browser @testing-library/dom
+npm i -D @harnessed-ts/core @harnessed-ts/vitest-browser @harnessed-ts/should @testing-library/dom
 npm i -D @vitest/browser-playwright vitest-browser-react   # or your provider and renderer
 ```
 
@@ -1350,12 +1354,13 @@ export default defineConfig({
 ```tsx
 import { vitestBrowser } from '@harnessed-ts/vitest-browser'
 import '@harnessed-ts/vitest-browser/matchers'
+import '@harnessed-ts/should/register' // once, in the test setup file
 import { render } from 'vitest-browser-react'
 
 await render(<LoginForm />)
 const form = new LoginFormHarness(vitestBrowser())
 await form.signInAs('ada@example.com', 'hunter2')
-expect(await form.error()).toBeNull()
+await form.error.should.be.null()
 ```
 
 `vitestBrowser({ container })` scopes queries to one tree; the default,
@@ -1379,7 +1384,7 @@ Differences from the dom driver:
 ## Using with Storybook
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/storybook @testing-library/dom @testing-library/user-event
+npm i -D @harnessed-ts/core @harnessed-ts/storybook @harnessed-ts/should @testing-library/dom @testing-library/user-event
 ```
 
 Storybook 9 or later. One line in the preview puts a harness in every play
@@ -1388,6 +1393,7 @@ function:
 ```ts
 // .storybook/preview.ts
 import { harnessed } from '@harnessed-ts/storybook'
+import '@harnessed-ts/should/register'
 export default { ...harnessed() } satisfies Preview
 ```
 
@@ -1414,7 +1420,7 @@ type Story = WithHarness<StoryObj<typeof meta>, LoginFormHarness>
 export const WrongPassword: Story = {
   play: async ({ harness }) => {
     await harness.signInAs('ada@example.com', 'guess')
-    await expect(await harness.error()).toBe('Wrong password')
+    await harness.error.should.equal('Wrong password')
   },
 }
 ```
@@ -1579,7 +1585,7 @@ Differences worth knowing:
 ## Using with TestCafe
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/testcafe testcafe typescript
+npm i -D @harnessed-ts/core @harnessed-ts/testcafe @harnessed-ts/should testcafe typescript
 ```
 
 Build the env from the test's controller — the `t` the test function is
@@ -1588,6 +1594,7 @@ is refused. There is nothing else to wire: the driver installs the shared
 resolver in each page the first time a harness touches it.
 
 ```ts
+import '@harnessed-ts/should/register'
 import { testcafe } from '@harnessed-ts/testcafe'
 
 fixture('checkout').page('http://localhost:3000/cart')
@@ -1595,8 +1602,8 @@ fixture('checkout').page('http://localhost:3000/cart')
 test('applies a coupon', async t => {
   const cart = new CartPage(testcafe(t, { baseUrl: 'http://localhost:3000' }))
   await cart.coupon.apply('SAVE10')
-  await t.expect(await cart.total.text()).eql('$90.00')
-  await t.expect(await cart.coupon.errorText()).eql(null)
+  await cart.total.should.readAs('$90.00')
+  await cart.coupon.errorText.should.be.null()
 })
 ```
 
@@ -1681,6 +1688,11 @@ defineParameterType(pageParameter(pages)) // the runner's own defineParameterTyp
 Nightwatch's Cucumber runner has an adapter too, `@harnessed-ts/gherkin/nightwatch`:
 see [Gherkin (Nightwatch's Cucumber runner)](#gherkin-nightwatchs-cucumber-runner).
 
+The step samples below assert with `@harnessed-ts/should`. Import
+`@harnessed-ts/should/register` where the runner loads support code: the Cypress
+support file, cucumber-js's `--import`, or the module that builds playwright-bdd's
+`test`. See [Should assertions](#should-assertions-harnessed-tsshould).
+
 ### playwright-bdd
 
 `withWorld` adds a `world` fixture to playwright-bdd's `test`. A fixture is
@@ -1689,7 +1701,6 @@ per-scenario, so it cannot leak:
 ```ts
 import { withWorld } from '@harnessed-ts/gherkin/playwright-bdd'
 import { pw } from '@harnessed-ts/playwright'
-import { expect } from '@playwright/test'
 import { createBdd, test as base } from 'playwright-bdd'
 import { pages } from './pages'
 
@@ -1701,7 +1712,7 @@ When('I open the {page} page', async ({ page, world }, name: 'checkout') => {
   await world.checkout.goto()
 })
 Then('the total is {string}', async ({ world }, total: string) => {
-  expect(await world.checkout!.total()).toBe(total)
+  await world.checkout!.total.should.equal(total)
 })
 ```
 
@@ -1798,7 +1809,7 @@ export default function (assert: Assert) {
       await world.checkout.goto()
     })
     .then('the total is "$total"', async ({ world }, total: string) => {
-      assert.strictEqual(await world.checkout?.total(), total)
+      await world.checkout!.total.should.equal(total)
     })
   return steps.library
 }
@@ -1830,7 +1841,7 @@ after every step, under any runner harnessed supports.
 for (const t of modelTests({
   machine: () => new Fetch(),
   events: { fetch: h => h.fetch(), retry: h => h.retry() },
-  states: { idle: async h => expect(await h.status()).toBe('Idle') /* , … */ },
+  states: { idle: h => h.status.should.equal('Idle') /* , … */ },
 }))
   test(t.name, async () => t.run(await renderFetcher()))
 ```

@@ -1,7 +1,7 @@
 # Vitest browser mode
 
 ```bash
-npm i -D @harnessed-ts/core @harnessed-ts/vitest-browser @testing-library/dom
+npm i -D @harnessed-ts/core @harnessed-ts/vitest-browser @harnessed-ts/should @testing-library/dom
 npm i -D @vitest/browser-playwright vitest-browser-react   # or your provider and renderer
 ```
 
@@ -22,12 +22,13 @@ export default defineConfig({
 ```tsx
 import { vitestBrowser } from '@harnessed-ts/vitest-browser'
 import '@harnessed-ts/vitest-browser/matchers'
+import '@harnessed-ts/should/register' // once, in the test setup file
 import { render } from 'vitest-browser-react'
 
 await render(<LoginForm />)
 const form = new LoginFormHarness(vitestBrowser())
 await form.signInAs('ada@example.com', 'hunter2')
-expect(await form.error()).toBeNull()
+await form.error.should.be.null()
 ```
 
 `vitestBrowser({ container })` scopes queries to one tree; the default,
