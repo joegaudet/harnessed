@@ -4,8 +4,7 @@
 npm i -D @harnessed-ts/should
 ```
 
-Import it once, from your test setup file, and every harness and every target
-gets a `.should`:
+Import it once, from your test setup file. Then every harness and every target gets a `.should`:
 
 ```ts
 import '@harnessed-ts/should/register'
@@ -15,69 +14,62 @@ await form.error.should.not.be.null()
 await page.banner.should.be.absent() // a @ChildHarness, or form.self
 ```
 
-It works the same under every runner and driver, because it needs nothing from
-the runner: a failure throws an `AssertionError` that carries `actual` and
-`expected`, which Vitest, Playwright, Mocha, Cypress, QUnit, node:test and Bun
-all report. Where each runner's setup file is, and how to import it there, is on
-that runner's page.
+It works the same under every runner and driver, because it needs nothing from the runner. A failure
+throws an `AssertionError` that carries `actual` and `expected`. Vitest, Playwright, Mocha, Cypress,
+QUnit, node:test and Bun all report this error. Each runner's page tells where its setup file is,
+and how to import the module there.
 
 ## Reading the chain
 
 `should` follows what it asserts on, then reads like Chai:
 
-- **A method**: `form.error.should` calls `error()` when the assertion runs,
-  and asserts on what it resolved to. A method that takes arguments is called
-  first: `grid.labelAt(1).should.equal('Medium')`. That works on a zero-arg
-  method too, `form.error().should.be.null()`, and checks types more strictly;
-  see below.
-- **A target**: a `@ChildHarness` (`page.banner.should.be.absent()`), or
-  `self`, the harness's host element, takes the harness matchers. A public
-  `Query` member works too, but `harnessed/harness-public-surface` keeps
-  queries private, so prefer a child harness.
+- **A method**: `form.error.should` calls `error()` when the assertion runs, and asserts on the
+  resolved value. Call a method that takes arguments first:
+  `grid.labelAt(1).should.equal('Medium')`. This form also works on a zero-arg method,
+  `form.error().should.be.null()`. It checks types more strictly (see below).
+- **A target**: a `@ChildHarness` (`page.banner.should.be.absent()`), or `self` (the harness's host
+  element), takes the harness matchers. A public `Query` member also works. But
+  `harnessed/harness-public-surface` keeps queries private, so prefer a child harness.
 - **The harness itself**: `form.should.be.absent()` asserts on its own host.
 
 `query.should` takes the harness matchers directly, for use inside a harness
 or with `self`: `price.self.should.readAs(/^\$/)`.
 
-Then come words that read well and change nothing (`to`, `be`, `been`, `is`,
-`that`, `which`, `and`, `has`, `have`, `with`, `at`, `of`, `same`, `does`,
-`but`, `still`, `also`), the flags `not` and `deep`, and a **terminal call**.
-Unlike Chai, a terminal is always a call, `be.null()` and not `be.null`, and it
-returns a promise.
+Then come words that read well and change nothing (`to`, `be`, `been`, `is`, `that`, `which`, `and`,
+`has`, `have`, `with`, `at`, `of`, `same`, `does`, `but`, `still`, `also`). The chain can also have
+the flags `not` and `deep`. It ends with a **terminal call**. Unlike Chai, a terminal is always a
+call: `be.null()`, not `be.null`. It returns a promise.
 
-**Await every assertion.** Reading the page goes through a driver, so an
-un-awaited assertion cannot fail the test. `@typescript-eslint/no-floating-promises`
-catches a missing `await`, and so does `harnessed/await-should`, which needs no
-type information. That rule is in `@harnessed-ts/eslint-plugin`'s `strict`
-config only, because Chai's own should interface (`res.body.should.have.property('id')`)
-reads the same and is synchronous; turn it on yourself if you don't use Chai's.
+**Await every assertion.** A read of the page goes through a driver. So if you do not await an
+assertion, it cannot fail the test. `@typescript-eslint/no-floating-promises` catches a missing
+`await`. `harnessed/await-should` also catches it, and needs no type information.
 
-Awaiting a terminal without its call, `await form.error.should.be.null` in
-Chai's property style, rejects with `` `.null` is a call: write `.null()` ``
-rather than passing without asserting.
+That rule is only in the `strict` config of `@harnessed-ts/eslint-plugin`. Chai's own should
+interface (`res.body.should.have.property('id')`) reads the same and is synchronous. If you do not
+use Chai's interface, turn the rule on yourself.
+
+A terminal without its call, as in Chai's property style (`await form.error.should.be.null`),
+rejects when you await it. The error is `` `.null` is a call: write `.null()` ``. The assertion does
+not pass without a check.
 
 ## Types
 
-`form.error().should` is typed by the method: the expected value takes the
-method's own type, so `form.attempts().should.equal('3')` does not compile when
-`attempts()` resolves a number.
+`form.error().should` gets its type from the method. The expected value takes the method's own type.
+So `form.attempts().should.equal('3')` does not compile when `attempts()` resolves a number.
 
-`form.error.should` is not. TypeScript cannot see a method's type from a
-`should` on the method itself, so the short form accepts any expected value.
-Use the called form where that check matters. It is also the form for a typed
-callback: `form.attempts().should.satisfy((n: number) => n > 0)` compiles, and
-the short form does not.
+`form.error.should` does not. TypeScript cannot see a method's type from a `should` on the method
+itself. So the short form accepts any expected value. Use the called form where that check matters.
+It is also the form for a typed callback: `form.attempts().should.satisfy((n: number) => n > 0)`
+compiles, and the short form does not.
 
-Both forms rest on global types, `Function.should` and `Promise.should`. If the
-suite also uses Chai's should interface, they hide its types on functions and
-promises (`fn.should.throw()`), so import `@harnessed-ts/should/register-scoped`
-(or `/bdd/register-scoped`) instead. It works the same at runtime; only
-`harness.should` and `query.should` are typed.
+Both forms use global types, `Function.should` and `Promise.should`. If the suite also uses Chai's
+should interface, these types hide Chai's types on functions and promises (`fn.should.throw()`). In
+that case, import `@harnessed-ts/should/register-scoped` (or `/bdd/register-scoped`) instead. It
+works the same at runtime. Only `harness.should` and `query.should` have types.
 
-**Don't assert on an action.** A method that resolves `void`, such as
-`submit()`, is an action, not a reading. Under retry, an assertion calls the
-method again on each attempt, so `form.submit.should…` would submit again and
-again. Neither form refuses it at compile time.
+**Do not assert on an action.** A method that resolves `void`, such as `submit()`, is an action, not
+a reading. Under retry, an assertion calls the method again on each attempt. So
+`form.submit.should…` would submit again and again. Neither form refuses it at compile time.
 
 ## Vocabulary
 
@@ -111,18 +103,20 @@ expected CardGridHarness.labelAt(1) to equal "Large", but it was "Medium"
 expected the target to be absent, but 1 node(s) matched
 ```
 
-A message names the harness, the method and its arguments, and what was read.
-After `.not` it says only what was expected, and the error sets `showDiff: false`,
-since the two values agreeing was the problem.
+A message names the harness, the method and its arguments, and the value that the assertion read.
+After `.not`, it says only the expected value. The error also sets `showDiff: false`, because the
+problem was that the two values agreed.
 
 ## Retrying
 
-By default an assertion reads once. With `retryAssertions` on, it reads again,
-calling the method again each time, until it passes or `defaultTimeout` runs
-out, then reports the last reading. An error thrown while reading is retried in
-the same way, because the target may not exist yet. The deadline is checked
-between readings, so a read that itself waits (`text()` on a missing target)
-can take up to one more `defaultTimeout` before the last failure is reported.
+By default, an assertion reads once. With `retryAssertions` on, it reads again until it passes or
+`defaultTimeout` runs out. It calls the method again for each reading. When the time runs out, it
+reports the last reading. The assertion also retries an error thrown during a read, because the
+target can be missing at first.
+
+The assertion checks the deadline between readings. So a read that itself waits (`text()` on a
+missing target) can take up to one more `defaultTimeout`. Then the assertion reports the last
+failure.
 
 ```ts
 import { configure } from '@harnessed-ts/core'
@@ -130,13 +124,12 @@ import { configure } from '@harnessed-ts/core'
 configure({ retryAssertions: true })
 ```
 
-`@harnessed-ts/cypress/support` turns it on, so a harness's `.should` behaves
-like Cypress's own. Any other suite may turn it on too; see
-[Configuration](configuration.md).
+`@harnessed-ts/cypress/support` turns it on, so a harness's `.should` behaves like Cypress's own.
+Any other suite can also turn it on. See [Configuration](configuration.md).
 
 ## When to use `expect` instead
 
-Should style is a way of writing the same checks; it does not replace the
-[matchers](matchers.md). Mixing styles works, and the failure messages for the
-harness matchers are identical. Reach for `expect(await …)` when the value needs
-work first, such as a `map` or a computation, before it is compared.
+Should style is another way to write the same checks. It does not replace the
+[matchers](matchers.md). You can mix the styles, and the failure messages for the harness matchers
+are identical. Use `expect(await …)` when the value needs work before the comparison, such as a
+`map` or a computation.

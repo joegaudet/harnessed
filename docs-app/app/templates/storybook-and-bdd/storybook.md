@@ -14,14 +14,17 @@ import '@harnessed-ts/should/register'
 export default { ...harnessed() } satisfies Preview
 ```
 
-A story names its harness in `parameters`, and `play` receives it. The harness
-drives the canvas through Storybook's own `userEvent`, so the Interactions panel
-shows each harness method as a step, `LoginFormHarness.signInAs("ada@example.com", "•••")`,
-with its clicks and keystrokes nested under it. Arguments whose parameter name
-looks like a secret (`password`, `token`, `apiKey`, `pin`, `otp`, `auth`…) are
-masked; a minified `storybook build` renames parameters and classes, so there
-only secret-looking object keys are masked. Step labels are visible to anyone
-who can open a published Storybook, so keep real credentials out of stories.
+A story names its harness in `parameters`, and `play` receives it. The harness drives the canvas
+through Storybook's own `userEvent`. So the Interactions panel shows each harness method as a step,
+`LoginFormHarness.signInAs("ada@example.com", "•••")`. The panel nests the method's clicks and
+keystrokes under the step.
+
+The step label masks each argument whose parameter name looks like a secret. Examples are
+`password`, `token`, `apiKey`, `pin`, `otp` and `auth`. A minified `storybook build` renames
+parameters and classes. So in that build, the label masks only object keys that look like secrets.
+Anyone who can open a published Storybook can see the step labels. So keep real credentials out of
+stories.
+
 The harness matchers work on `storybook/test`'s `expect`.
 
 ```tsx
@@ -42,16 +45,15 @@ export const WrongPassword: Story = {
 }
 ```
 
-Storybook's Vitest addon runs those play functions as tests, and portable
-stories (`composeStories`) run them anywhere else, with no extra setup.
+Storybook's Vitest addon runs those play functions as tests. Portable stories (`composeStories`) run
+them anywhere else, with no extra setup.
 
 The `@harnessed-ts/should/register` import in the preview puts `.should` on each harness
 method. See [Should assertions](../writing-harnesses/should-assertions.md).
 
-**Stories as fixtures.** `StoryPage` (`@harnessed-ts/storybook/page`) opens a
-story by URL from any runner that can navigate (Playwright, WebdriverIO,
-Puppeteer and the rest), so a browser suite reuses the stories instead of
-building its own test pages:
+**Stories as fixtures.** `StoryPage` (`@harnessed-ts/storybook/page`) opens a story by URL from any
+runner that can navigate, for example Playwright, WebdriverIO or Puppeteer. So a browser suite
+reuses the stories and does not build its own test pages:
 
 ```ts
 import { StoryPage } from '@harnessed-ts/storybook/page'
@@ -61,19 +63,19 @@ const story = await StoryPage.goto(pw(page), LoginStories, 'WrongPassword', { pl
 const form = story.harness(LoginFormHarness)
 ```
 
-- The story id comes from the imported module: the meta's `title` (or `id`) and
-  the export name, as Storybook derives it. A meta with neither is refused.
-- **`play`** runs by default, as it does in Storybook, and `goto` waits until it
-  has finished. `play: false` opens the story before it plays. A play function
-  that throws fails `goto` with its own error.
-- **`args` and `globals`** are typed from the story and encoded in Storybook's
-  URL syntax. Storybook only applies an arg that has an argType, and only plain
-  values (letters, digits, spaces, `_`, `-`, numbers, booleans). Anything else is
-  refused here rather than silently dropped there.
+- The story id comes from the imported module, as Storybook derives it. It uses the meta's `title`
+  (or `id`) and the export name. A meta with neither causes an error.
+- **`play`** runs by default, as it does in Storybook. `goto` waits until it has finished.
+  `play: false` opens the story before it plays. A play function that throws fails `goto` with its
+  own error.
+- **`args` and `globals`** get their types from the story, and use Storybook's URL syntax. Storybook
+  applies only an arg that has an argType. It also applies only plain values (letters, digits,
+  spaces, `_`, `-`, numbers, booleans). Here, any other value causes an error. Storybook would drop
+  it with no warning.
 
-The ESLint plugin treats `*.stories.*` files (Ember's `.gjs` and `.gts` too) as
-tests: `canvas.getBy*`, `within` from `storybook/test`, and
-`canvasElement.querySelector` are flagged in favour of the harness.
+The ESLint plugin treats `*.stories.*` files (Ember's `.gjs` and `.gts` too) as tests. It flags
+`canvas.getBy*`, `within` from `storybook/test`, and `canvasElement.querySelector`. Use the harness
+instead.
 
 ## Ember stories
 
@@ -81,11 +83,10 @@ tests: `canvas.getBy*`, `within` from `storybook/test`, and
 npm i -D @harnessed-ts/core @harnessed-ts/storybook @storybook/html-vite content-tag @testing-library/dom @testing-library/user-event
 ```
 
-`@harnessed-ts/storybook/ember` renders stories as Ember components, so an
-Embroider app gets Storybook's Vite build, its Vitest addon and portable stories.
-`@storybook/ember` builds only with webpack; this uses `@storybook/html-vite`
-for the build and Ember's own `renderComponent` for the canvas, which needs
-Ember 6.8 or later and Storybook 10.
+`@harnessed-ts/storybook/ember` renders stories as Ember components. So an Embroider app gets
+Storybook's Vite build, its Vitest addon and portable stories. `@storybook/ember` builds only with
+webpack. This package uses `@storybook/html-vite` for the build and Ember's own `renderComponent`
+for the canvas. This setup needs Ember 6.8 or later and Storybook 10.
 
 ```ts
 // .storybook/main.ts
@@ -112,11 +113,11 @@ import { emberRenderer, harnessed } from '@harnessed-ts/storybook/ember'
 export default { ...emberRenderer, ...harnessed() } satisfies Preview
 ```
 
-`harnessed()` from `/ember` is the same preview, with one addition: every
-interaction a harness makes resolves once Ember has settled (rendering done, no
-run loop, timer or `@ember/test-waiters` waiter pending), as it does under
-`@harnessed-ts/ember`. A story renders its meta's `component` with the story's
-args, or whatever its `render` returns, `<template>` included:
+`harnessed()` from `/ember` is the same preview, with one addition. Every interaction that a harness
+makes resolves once Ember has settled, as it does under `@harnessed-ts/ember`. Ember has settled
+when rendering is done and no run loop, timer or `@ember/test-waiters` waiter is pending. A story
+renders its meta's `component` with the story's args, or whatever its `render` returns, `<template>`
+included:
 
 ```gts
 const meta = {
@@ -126,19 +127,19 @@ const meta = {
 } satisfies Meta
 ```
 
-- **Services.** `parameters.ember.owner` sets the owner a story renders with,
-  or a function that returns one. Without it, components get Ember's default,
-  enough for any that look nothing up.
+- **Services.** `parameters.ember.owner` sets the owner that a story renders with. It can also be a
+  function that returns the owner. Without it, components get Ember's default owner. That default is
+  enough for components that look nothing up.
 - **Args** remount the component when they change in the Controls panel.
 - **Portable stories.** `composeStories` and `setProjectAnnotations` come from
   `@harnessed-ts/storybook/ember`, with the renderer built in.
 - **`StoryPage`.** A Node runner cannot import a stories module that imports
   Ember. `storiesModule<typeof LoginStories>({ title: 'Forms/Login Form' })` from
-  `@harnessed-ts/storybook/page` stands in for it, typed as the module.
-- **Vitest addon.** Await `storybookTest()` in `vitest.config.ts`. Embroider
-  looks for Babel in the plugin list to share it with Vite's dependency scan,
-  and does not look inside a pending promise.
+  `@harnessed-ts/storybook/page` stands in for that module, typed as the module.
+- **Vitest addon.** Await `storybookTest()` in `vitest.config.ts`. Embroider looks for Babel in the
+  plugin list, to share it with Vite's dependency scan. It does not look inside a pending promise.
 
 [`examples/storybook-ember`](https://github.com/joegaudet/harnessed/blob/main/examples/storybook-ember) is a complete setup.
 
-**Mocking:** `harnessed()` from `@harnessed-ts/storybook/mock` in the preview, and `parameters: { harnessed: { mocks: [UsersApi] } }` on a story — see [Mocking APIs](../mocking/mocking-apis.md).
+**Mocking:** use `harnessed()` from `@harnessed-ts/storybook/mock` in the preview. On a story, set
+`parameters: { harnessed: { mocks: [UsersApi] } }`. See [Mocking APIs](../mocking/mocking-apis.md).

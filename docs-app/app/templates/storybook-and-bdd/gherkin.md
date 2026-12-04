@@ -7,19 +7,17 @@ npm i -D @harnessed-ts/gherkin
 `@harnessed-ts/gherkin` gives Gherkin steps three things, with an adapter per
 runner:
 
-- **A world**: a scenario-scoped bag for the pages a scenario builds up. Steps
-  are separate functions, so the obvious place for a harness is a module-level
-  `let`, which leaks into the next scenario as soon as the runner reuses a
-  worker. Each adapter gives the bag a scenario's lifetime.
-- **A page registry**: `definePages({ checkout: CheckoutPage })` names the pages a
-  feature can open, and `pages.open(name, env)` constructs one, typed.
-- **A `{page}` parameter type**: `pageParameter(pages)` matches only registered
-  names, so a feature that names an unknown page fails at step matching, where
-  the typo is.
+- **A world**: a scenario-scoped bag for the pages that a scenario builds up. Steps are separate
+  functions, so the obvious place for a harness is a module-level `let`. But a module-level variable
+  leaks into the next scenario when the runner reuses a worker. Each adapter gives the bag a
+  scenario's lifetime.
+- **A page registry**: `definePages({ checkout: CheckoutPage })` names the pages that a feature can
+  open. `pages.open(name, env)` constructs a typed page.
+- **A `{page}` parameter type**: `pageParameter(pages)` matches only registered names. So a feature
+  that names an unknown page fails at step matching, on the step with the typo.
 
-Step bodies stay hand-written: the feature's wording is the team's, not a mirror
-of method names. The registry and parameter type are the same under every
-runner:
+You still write the step bodies by hand. The wording of a feature is the team's choice, and it does
+not copy the method names. The registry and parameter type are the same under every runner:
 
 ```ts
 import { definePages, pageParameter } from '@harnessed-ts/gherkin'
@@ -28,13 +26,12 @@ export const pages = definePages({ checkout: CheckoutPage })
 defineParameterType(pageParameter(pages)) // the runner's own defineParameterType
 ```
 
-Nightwatch's Cucumber runner has an adapter too, `@harnessed-ts/gherkin/nightwatch`:
-see [Gherkin (Nightwatch's Cucumber runner)](../runners/nightwatch.md#gherkin-nightwatchs-cucumber-runner).
+Nightwatch's Cucumber runner also has an adapter, `@harnessed-ts/gherkin/nightwatch`.
+See [Gherkin (Nightwatch's Cucumber runner)](../runners/nightwatch.md#gherkin-nightwatchs-cucumber-runner).
 
-**Should style** works in any step: import `@harnessed-ts/should/register`
-wherever the runner loads support code (the Cypress support file, cucumber-js's
-`--import`, the module that builds playwright-bdd's `test`), then assert on the
-page in the world:
+**Should style** works in any step. Import `@harnessed-ts/should/register` where the runner loads
+support code. Under Cypress, that is the support file. Under cucumber-js, it is `--import`. Under
+playwright-bdd, it is the module that builds its `test`. Then assert on the page in the world:
 
 ```ts
 Then('the total is {string}', async ({ world }, total: string) => {
@@ -42,7 +39,7 @@ Then('the total is {string}', async ({ world }, total: string) => {
 })
 ```
 
-Under Cypress cucumber the assertion retries, as everywhere under Cypress. See
+Under Cypress cucumber, the assertion retries, as it does everywhere under Cypress. See
 [Should assertions](../writing-harnesses/should-assertions.md).
 
 ## playwright-bdd
@@ -68,14 +65,13 @@ Then('the total is {string}', async ({ world }, total: string) => {
 })
 ```
 
-`@harnessed-ts/playwright/bdd` still re-exports `withWorld`, deprecated for one
-release.
+`@harnessed-ts/playwright/bdd` still re-exports `withWorld` for one release, as a deprecated export.
 
 ## cucumber-js
 
-cucumber-js builds a new world object per scenario, so `HarnessedWorld` keeps
-the bag on it. Assign the registry in a subclass and set `env` in a `Before`;
-`this.open(name)` builds a page with it:
+cucumber-js builds a new world object for each scenario, so `HarnessedWorld` keeps the bag on that
+object. Assign the registry in a subclass. Set `env` in a `Before`. `this.open(name)` builds a page
+with that env:
 
 ```ts
 import { Before, setWorldConstructor, Then, When } from '@cucumber/cucumber'
@@ -105,10 +101,9 @@ When('I open the {page} page', async function (this: AppWorld, name: 'checkout')
 npm i -D @harnessed-ts/gherkin @harnessed-ts/cypress @badeball/cypress-cucumber-preprocessor
 ```
 
-Set up the preprocessor as its docs describe, and import
-`@harnessed-ts/cypress/support` in the support file. `cypressWorld()` resets the
-world before each scenario; steps read it through `world()`, and run harnesses
-inside the bridge, since steps are Cypress commands:
+Set up the preprocessor as its docs describe. Then import `@harnessed-ts/cypress/support` in the
+support file. `cypressWorld()` resets the world before each scenario. Steps read the world through
+`world()`. Steps are Cypress commands, so they run harnesses inside the bridge:
 
 ```ts
 import { defineParameterType, Then, When } from '@badeball/cypress-cucumber-preprocessor'
@@ -131,8 +126,8 @@ Then('the total is {string}', (total: string) => {
 })
 ```
 
-Call `cypressWorld()` once, at the top level of a step definitions file, and
-share `world`; never keep pages in a module-level `let`.
+Call `cypressWorld()` once, at the top level of a step definitions file. Share `world` between the
+steps. Never keep pages in a module-level `let`.
 
 ## ember-cli-yadda
 
@@ -140,10 +135,10 @@ share `world`; never keep pages in a module-level `let`.
 npm i -D @harnessed-ts/gherkin @harnessed-ts/ember ember-cli-yadda yadda
 ```
 
-ember-cli-yadda compiles `tests/acceptance/<name>.feature` into a test that calls
-the default export of `tests/acceptance/steps/<name>-steps` once per scenario, so
-`yaddaWorld().steps()` there gives each scenario a fresh world. Steps take the
-scenario first, and `$page` matches only a registered page:
+ember-cli-yadda compiles `tests/acceptance/<name>.feature` into a test. This test calls the default
+export of `tests/acceptance/steps/<name>-steps` once for each scenario. So `yaddaWorld().steps()` in
+that export gives each scenario a fresh world. Steps take the scenario first. `$page` matches only a
+registered page:
 
 ```ts
 import { ember } from '@harnessed-ts/ember'
@@ -167,16 +162,17 @@ export default function (assert: Assert) {
 }
 ```
 
-To add `$page` to a dictionary that defines other terms, pass it in:
-`steps({ pages, env, dictionary: pageDictionary(pages, { dictionary }) })`. Adding
-the term to the same dictionary again returns it unchanged, so a module-level
-dictionary is safe inside the per-scenario default export.
+To add `$page` to a dictionary that defines other terms, pass that dictionary in:
+`steps({ pages, env, dictionary: pageDictionary(pages, { dictionary }) })`. If you add the term to
+the same dictionary again, the call returns the dictionary unchanged. So a module-level dictionary
+is safe inside the per-scenario default export.
 
 Make the feature an application test (`@setupapplicationtest`, or a default in
-`tests/helpers/yadda-annotations`) so `goto()` drives the router. ember-cli-yadda
-0.7 predates Ember 6: override its `ember-cli-htmlbars` to `^7`, and since Yadda 3
-imports `node:fs`, strip the `node:` scheme for Yadda's modules in
-ember-auto-import's webpack config — `test-apps/ember-classic/ember-cli-build.js`
-shows both.
+`tests/helpers/yadda-annotations`), so that `goto()` drives the router. ember-cli-yadda 0.7 predates
+Ember 6. Override its `ember-cli-htmlbars` to `^7`. Yadda 3 imports `node:fs`, so strip the `node:`
+scheme for Yadda's modules in ember-auto-import's webpack config.
+`test-apps/ember-classic/ember-cli-build.js` shows both changes.
 
-**Mocking:** `this.mocks` on the cucumber-js world, `mocks` in a Yadda step, `withMocks(test)` under playwright-bdd, `cy.mock` under Cypress — see [Mocking APIs](../mocking/mocking-apis.md).
+**Mocking:** use `this.mocks` on the cucumber-js world and `mocks` in a Yadda step. Use
+`withMocks(test)` under playwright-bdd and `cy.mock` under Cypress. See
+[Mocking APIs](../mocking/mocking-apis.md).

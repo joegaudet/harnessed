@@ -8,11 +8,11 @@ await expect(banner).toBeAbsent()
 await expect(price).toReadAs(/^\$/)
 ```
 
-They take a target or a harness. `toReadAs` rather than `toHaveText` because
-Playwright already ships a `toHaveText` for Locators.
+They take a target or a harness. The matcher is `toReadAs`, not `toHaveText`, because Playwright
+already ships a `toHaveText` for Locators.
 
-The same three checks, with the same failure messages, in the two other
-assertion styles a runner is likely to use. All of them are async — await them.
+Two other assertion styles have the same three checks, with the same failure messages. A runner is
+likely to use one of them. All of these checks are async, so await them.
 
 ```ts
 // QUnit (ember-qunit): call install(QUnit) once, from tests/test-helper
@@ -32,9 +32,9 @@ await expect(banner).to.be.absent // .not.to.be.absent
 await expect(price).to.readAs(/^\$/)
 ```
 
-A failure under QUnit or Chai also reports what was read beside what was wanted,
-so their reporters show both.
+A failure under QUnit or Chai also reports the actual value beside the expected value. So their
+reporters show both.
 
-To write the same checks as `await card.should.be.selected()`, or to assert on
-what a harness method returns, `await form.error.should.be.null()`, see
+The should style writes the same checks as `await card.should.be.selected()`. It can also assert on
+what a harness method returns: `await form.error.should.be.null()`. See
 [Should assertions](should-assertions.md).

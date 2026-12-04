@@ -7,10 +7,10 @@ npm i -D @babel/plugin-proposal-decorators @babel/plugin-transform-typescript @b
 ```
 
 Add `@harnessed-ts/core/babel` to the app's Babel config (see
-[Required setup](../getting-started/installation.md#required-setup)), then build envs with `ember()`. Queries
-resolve through the shared resolver. Clicks and fills go through
-`@ember/test-helpers`; keys, hover, focus and selects through user-event, as in
-the Testing Library driver. Every interaction returns once the app has settled.
+[Required setup](../getting-started/installation.md#required-setup)). Then build envs with
+`ember()`. Queries resolve through the shared resolver. Clicks and fills go through
+`@ember/test-helpers`. Keys, hover, focus and selects go through user-event, as in the Testing
+Library driver. Every interaction returns once the app has settled.
 
 ```ts
 // tests/test-helper.ts
@@ -38,13 +38,14 @@ await checkout.goto({ token })
 
 Classic and Embroider + Vite builds, Ember 5.12 and later.
 
-**Should style**, under ember-qunit, ember-exam and Vitest browser mode alike:
-`npm i -D @harnessed-ts/should` and import `@harnessed-ts/should/register` in
-`tests/test-helper.ts`, beside `install(QUnit)`. A failed assertion throws, which
-QUnit and Vitest both report as a failure. Under QUnit, `install(QUnit)` also
-counts each passed check as an assertion, so a test that has only `.should`
-checks meets QUnit's rule that a test makes at least one assertion. A test
-that calls `assert.expect(n)` keeps its own count:
+**Should style**, under ember-qunit, ember-exam and Vitest browser mode alike: run
+`npm i -D @harnessed-ts/should`. Then import `@harnessed-ts/should/register` in
+`tests/test-helper.ts`, beside `install(QUnit)`.
+
+A failed assertion throws an error. QUnit and Vitest both report the error as a failure. Under
+QUnit, `install(QUnit)` also counts each passed check as an assertion. So a test that has only
+`.should` checks obeys QUnit's rule that a test makes at least one assertion. A test that calls
+`assert.expect(n)` keeps its own count:
 
 ```ts
 await form.errorText.should.be.null()
@@ -55,14 +56,15 @@ See [Should assertions](../writing-harnesses/should-assertions.md).
 
 Where Ember differs from the other drivers:
 
-- **Queries start at the test's root element** (`#ember-testing`), for scoped and
-  `{ global: true }` fields alike — not `document.body`, which also holds QUnit's
-  report. Render portals (`{{in-element}}`, modal containers) inside it, or pass
-  `ember({ root })`.
+- **Queries start at the test's root element** (`#ember-testing`), for scoped and `{ global: true }`
+  fields alike. They do not start at `document.body`, which also holds QUnit's report. Render
+  portals (`{{in-element}}`, modal containers) inside the root element, or pass `ember({ root })`.
 - **`isVisible()` is a layout check**, as in a browser driver: the tests run in a
   real browser.
-- **The URL members need a router.** `goto()` works in application tests; in a
-  rendering test, and before an application test's first visit, `currentUrl` and
-  `assertPathname()` refuse at once rather than reading as `/`.
+- **The URL members need a router.** `goto()` works in application tests. In a rendering test, and
+  before an application test's first visit, `currentUrl` and `assertPathname()` refuse at once. They
+  do not read as `/`.
 
-**Mocking:** `setupMocks(hooks)` and `mock(ember())` from `@harnessed-ts/ember/mock`; it sits on top of Mirage, so what no mock answers still reaches it — see [Mocking APIs](../mocking/mocking-apis.md).
+**Mocking:** use `setupMocks(hooks)` and `mock(ember())` from `@harnessed-ts/ember/mock`. This mock
+is a layer over Mirage, so Mirage still gets each request that no mock answers. See
+[Mocking APIs](../mocking/mocking-apis.md).

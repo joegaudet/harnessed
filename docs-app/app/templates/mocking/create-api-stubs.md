@@ -1,8 +1,8 @@
 # Migrating from createApiStubs
 
-`createApiStubs` from `@harnessed-ts/playwright` is deprecated, and is removed in
-the next minor. It now runs on [`mock()`](mocking-apis.md), which works the same
-way under every runner, so moving over changes no behaviour.
+`createApiStubs` from `@harnessed-ts/playwright` is deprecated. The next minor version removes it.
+It now runs on [`mock()`](mocking-apis.md), which works the same way under every runner. So the move
+changes no behaviour.
 
 ## Before
 
@@ -43,10 +43,10 @@ if (process.env.LIVE_API !== '1') {
 | `live`                              | skip the `mock()` call                                                                        |
 | every response a `200` with JSON    | [builders](mocking-apis.md#builders) for any status, body, stream, delay or network failure   |
 
-Unanswered requests failing the test is the one change you will notice. The
-stubs answered anything under `/api/` with `{ ok: true }`, so a test could pass
-while the app called an endpoint nobody had stubbed. To keep the old behaviour
-while you migrate, pass `onUnhandled: 'bypass'` or `'warn'`.
+You will notice one change: a request that no handler answers fails the test. The stubs answered all
+requests under `/api/` with `{ ok: true }`. So a test could pass while the app called an endpoint
+that nobody had stubbed. To keep the old behaviour while you migrate, pass `onUnhandled: 'bypass'`
+or `'warn'`.
 
 For a `mocks` fixture that ends the mock after each test, wrap your `test` with
 `withMocks(test)` from `@harnessed-ts/playwright/mock`.

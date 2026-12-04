@@ -13,9 +13,8 @@ const form = new LoginFormHarness(dom({ user: userEvent.setup(), container: base
 
 Two things to know:
 
-- **`<Portal>` wraps its content in a `<div>`** under `body`. Reach portalled
-  content by role or test id with `{ global: true }`; don't assume
-  `body > [role=dialog]`.
+- **`<Portal>` wraps its content in a `<div>`** under `body`. Reach portalled content by role or
+  test id with `{ global: true }`. Do not assume `body > [role=dialog]`.
 - **Solid delegates `onClick` to the main document**, so a click inside an iframe
   never reaches a delegated handler. Use `on:click` for content rendered into a
   frame.

@@ -1,10 +1,10 @@
 # Mocking APIs
 
-**`@harnessed-ts/mock`** mocks the backend the same way under every runner. A test
-says what the API answers; the driver owns how the request is caught — `page.route`
-under Playwright, `cy.intercept` under Cypress, `fetch` and XHR patched in the page
-under Testing Library, Ember, Vitest browser and Storybook. One handler model, one
-set of response builders, one conformance catalog every runner passes.
+**`@harnessed-ts/mock`** mocks the backend the same way under every runner. A test says what the API
+answers. The driver catches the request in its own way: `page.route` under Playwright and
+`cy.intercept` under Cypress. Under Testing Library, Ember, Vitest browser and Storybook, the driver
+patches `fetch` and XHR in the page. Every runner uses one handler model and one set of response
+builders, and passes one conformance catalog.
 
 ```bash
 npm i -D @harnessed-ts/mock
@@ -35,14 +35,13 @@ await expect(api.lastCall('POST /api/orders')?.body).toEqual({ sku: 'A1' })
 
 ## Set up before the page loads, and await every install
 
-`goto()` waits for a
-mock on its env to be intercepting, so a request fired as the page loads is
-caught. The newest matching handler answers; `.once()` and `.times(n)` fall
-through once used, and a handler returning `undefined` declines.
+`goto()` waits until each mock on its env intercepts requests. So the mock catches a request that
+the page sends as it loads. The newest matching handler answers. `.once()` and `.times(n)` fall
+through after their last use. A handler that returns `undefined` declines the request.
 
 ## Three ways to write handlers
 
-Three ways to write handlers, all compiled to the same thing:
+There are three ways to write handlers. All three compile to the same result:
 
 ```ts
 // The fluent builder
@@ -65,15 +64,15 @@ class UsersApi extends ApiHarness<{ users: User[] }> {
 await api.use(UsersApi, { byId: () => serverError() }) // override a route by name
 ```
 
-A page that always needs a backend declares it, and `goto()` installs it beneath
-whatever the test registers: `get mocks() { return [UsersApi] }`.
+A page that always needs a backend declares it: `get mocks() { return [UsersApi] }`. `goto()`
+installs these mocks below the handlers that the test registers.
 
 ## Matching
 
-`:param` and OpenAPI `{param}` segments with typed params, `*` and
-`**` globs, RegExps, absolute URLs to pin an origin (relative paths match any
-origin), and `.withQuery`, `.withHeaders`, `.withBody(subset or Standard Schema)`
-and `.where(predicate)` to tell apart requests to the same path.
+A route can use `:param` and OpenAPI `{param}` segments with typed params, `*` and `**` globs, and
+RegExps. An absolute URL pins an origin (a relative path matches any origin). To tell apart requests
+to the same path, use `.withQuery`, `.withHeaders`, `.withBody(subset or Standard Schema)` and
+`.where(predicate)`.
 
 ## Builders
 
@@ -92,37 +91,36 @@ cookies }`:
 
 ## Unanswered requests fail the test
 
-A request inside `scope` (by default, every
-`fetch` and XHR) that no handler answers fails at the network level, and the
-test fails naming it and the handlers that were registered. `onUnhandled: 'warn'`,
-`'bypass'` or a function changes that.
+A request inside `scope` (by default, every `fetch` and XHR) that no handler answers fails at the
+network level. The test then fails, and the error names the request and the registered handlers.
+`onUnhandled: 'warn'`, `'bypass'` or a function changes this behaviour.
 
 ## What was requested
 
-`api.calls(filter)`, `api.lastCall(filter)` and each route's
-`.calls`, with parsed bodies; `await api.waitFor('POST /api/orders')`; and matchers
-in every assertion style — `toHaveBeenRequested`, `toHaveBeenRequestedTimes` and
-`toHaveBeenRequestedWith({ body, query, headers })` on each driver's `expect`,
-`requested`/`requestedWith` for Chai, `assert.requests(route)` for QUnit.
+`api.calls(filter)`, `api.lastCall(filter)` and each route's `.calls` give the requests, with parsed
+bodies. `await api.waitFor('POST /api/orders')` waits for a request. Every assertion style has
+matchers. Each driver's `expect` has `toHaveBeenRequested`, `toHaveBeenRequestedTimes` and
+`toHaveBeenRequestedWith({ body, query, headers })`. Chai has `requested`/`requestedWith`, and QUnit
+has `assert.requests(route)`.
 
 ## Sockets, schemas, recordings
 
-`api.ws('/socket')` mocks a WebSocket: push
-with `send`, react with `onMessage`. `openapi: document` validates every mocked
-exchange against an OpenAPI document — a reply the API could not send fails the
-test — and `typedApi<paths>(api)` types paths, params and bodies from
-openapi-typescript's output. `graphqlSchema(sdl)` from `@harnessed-ts/mock/graphql`
-validates GraphQL operations and results; a Standard Schema (Zod, Valibot,
-ArkType) validates a body with `.withBody(schema)` or a reply with `.returns(schema)`.
-`api.fromHar(har)` replays a recording on any runner; `api.recordHar()` records
-one under Playwright and Puppeteer. `api.useMsw(handlers)` runs existing MSW
-handlers through any runner.
+`api.ws('/socket')` mocks a WebSocket: push with `send`, and react with `onMessage`.
+`openapi: document` validates every mocked exchange against an OpenAPI document. A reply that the
+API could not send fails the test. `typedApi<paths>(api)` types paths, params and bodies from
+openapi-typescript's output.
+
+`graphqlSchema(sdl)` from `@harnessed-ts/mock/graphql` validates GraphQL operations and results. A
+Standard Schema (Zod, Valibot, ArkType) validates a body with `.withBody(schema)` or a reply with
+`.returns(schema)`.
+
+`api.fromHar(har)` replays a recording on any runner. `api.recordHar()` records one under Playwright
+and Puppeteer. `api.useMsw(handlers)` runs existing MSW handlers through any runner.
 
 ## End mocks after each test
 
-End mocks after each test with `resetMocks()` — interception stops, and
-anything left unverified fails the test. Within a test, `api.reset()` clears
-handlers and keeps intercepting.
+End mocks after each test with `resetMocks()`. Interception stops, and anything left unverified
+fails the test. Within a test, `api.reset()` clears handlers and keeps intercepting.
 
 | Runner              | Import                              | After each test                                                         |
 | ------------------- | ----------------------------------- | ----------------------------------------------------------------------- |
