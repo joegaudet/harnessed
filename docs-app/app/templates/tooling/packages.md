@@ -14,29 +14,29 @@
 | `@harnessed-ts/testcafe`       | TestCafe driver over the injected resolver                                                                                                                                                                                          |
 | `@harnessed-ts/nightwatch`     | Nightwatch driver over the injected resolver; Nightwatch and Mocha runners, component testing, cross-origin frames                                                                                                                  |
 | `@harnessed-ts/angular`        | Angular driver: every action settles at `whenStable()`; TestBed fixtures or a bootstrapped app, router navigation                                                                                                                   |
-| `@harnessed-ts/storybook`      | `harnessed()` for Storybook's preview: a harness in every play function, each method a step, the matchers on its `expect`; `StoryPage` opens stories as fixtures; `/ember` renders Ember stories and settles after each interaction |
-| `@harnessed-ts/gherkin`        | Gherkin: a scenario-scoped world, a typed page registry and `{page}`; adapters for playwright-bdd, cucumber-js, Cypress cucumber, ember-cli-yadda and Nightwatch                                                                    |
+| `@harnessed-ts/storybook`      | `harnessed()` for Storybook's preview: a harness in every play function, each method a step, the matchers on its `expect`. `StoryPage` opens stories as fixtures. `/ember` renders Ember stories and settles after each interaction |
+| `@harnessed-ts/gherkin`        | Gherkin: a scenario-scoped world, a typed page registry and `{page}`. Adapters for playwright-bdd, cucumber-js, Cypress cucumber, ember-cli-yadda and Nightwatch                                                                    |
 | `@harnessed-ts/qunit`          | `assert.harness(x)` checks for QUnit and ember-qunit                                                                                                                                                                                |
 | `@harnessed-ts/should`         | `await form.error.should.be.null()` should-style assertions for every runner; `/bdd` adds Chai's full BDD vocabulary                                                                                                                |
-| `@harnessed-ts/chai`           | `expect(x).to.be.absent` and friends for Chai: Mocha, Cypress, WebdriverIO                                                                                                                                                          |
+| `@harnessed-ts/chai`           | `expect(x).to.be.absent` and the other harness assertions for Chai: Mocha, Cypress, WebdriverIO                                                                                                                                     |
 | `@harnessed-ts/page`           | `PageHarness`                                                                                                                                                                                                                       |
-| `@harnessed-ts/mock`           | API mocking: the handler model, response builders, API harnesses, factories, OpenAPI and GraphQL validation, HAR, MSW import; each driver's `/mock` entry registers its transport                                                   |
+| `@harnessed-ts/mock`           | API mocking: the handler model, response builders, API harnesses, factories, OpenAPI and GraphQL validation, HAR, MSW import. Each driver's `/mock` entry registers its transport                                                   |
 | `@harnessed-ts/route`          | deprecated: re-exports `PageHarness` as `RouteHarness` for one release                                                                                                                                                              |
 | `@harnessed-ts/eslint-plugin`  | the eleven rules in [ESLint plugin](eslint-plugin.md)                                                                                                                                                                               |
 | `@harnessed-ts/claude`         | authoring skill, rules, templates, and the install CLI                                                                                                                                                                              |
 
 ## Extras in `@harnessed-ts/playwright`
 
-**`createApiStubs`** is deprecated: it is now built on [`mock()`](../mocking/mocking-apis.md),
-which does the same under every runner, and is removed in the next minor. It
-fulfils API requests from an in-memory object, so a browser suite runs with no
-backend — with a flag to send everything to the real one instead.
+**`createApiStubs`** is deprecated, and the next minor version removes it. It now runs on
+[`mock()`](../mocking/mocking-apis.md), which does the same under every runner. The stubs fulfil API
+requests from an in-memory object, so a browser suite runs with no backend. A flag sends all
+requests to the real backend instead.
 
-**`withMocks(test)`** (from `@harnessed-ts/playwright/mock`) adds a `mocks`
-fixture: the page's mock, ended after the test.
+**`withMocks(test)`** (from `@harnessed-ts/playwright/mock`) adds a `mocks` fixture. This fixture is
+the page's mock, and it ends after the test.
 
-**`withWorld`** (from `@harnessed-ts/playwright/bdd`) is deprecated: it moved to
-`@harnessed-ts/gherkin/playwright-bdd` — see [Gherkin](../storybook-and-bdd/gherkin.md).
+**`withWorld`** (from `@harnessed-ts/playwright/bdd`) is deprecated. It moved to
+`@harnessed-ts/gherkin/playwright-bdd`. See [Gherkin](../storybook-and-bdd/gherkin.md).
 
 ## Related libraries
 

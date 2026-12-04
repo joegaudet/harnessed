@@ -13,16 +13,17 @@ export default defineConfig({
 })
 ```
 
-One place to declare these, read by everything that needs them.
-`@harnessed-ts/eslint-plugin` and `@harnessed-ts/claude` load the file themselves — the
-linter resolves it by walking up from the file being checked, so a monorepo and an
-editor started anywhere both find the right one. `testIdAttribute` is pushed into
-Testing Library and Playwright for you. It is a plain attribute name, matched by
-value (`data-testid`, `data-test`), or a prefix ending in `*`, matched by presence
-(`data-test-*`, for ember-test-selectors) — see [Selectors](selectors.md).
+Everything that needs these settings reads them from this one file. `@harnessed-ts/eslint-plugin`
+and `@harnessed-ts/claude` load the file themselves. The linter searches upward from the file that
+it checks. So a monorepo and an editor started anywhere both find the right file.
 
-The runtime half is explicit, because your test setup already transforms
-TypeScript and a bundler-free loader has no business running there:
+`testIdAttribute` also configures Testing Library and Playwright for you. Its value is a plain
+attribute name, which matches by value (`data-testid`, `data-test`). Or it is a prefix that ends in
+`*`, which matches by presence (`data-test-*`, for ember-test-selectors). See
+[Selectors](selectors.md).
+
+The runtime half is explicit. Your test setup already transforms TypeScript, and a bundler-free
+loader has no reason to run there:
 
 ```ts
 // vitest setup file

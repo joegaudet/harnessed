@@ -6,14 +6,14 @@
     <title>harnessed</title>
     <meta
       name="description"
-      content="Test harnesses for components and pages: like page objects, for every major JavaScript test runner. Write a harness once, run it in jsdom or any real browser."
+      content="Test harnesses for components and pages: like page objects, for every major JavaScript test runner. Write a harness once. Run it in jsdom or in any real browser."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://joegaudet.com/harnessed/" />
     <meta property="og:title" content="harnessed" />
     <meta
       property="og:description"
-      content="Test harnesses for components and pages: like page objects, for every major JavaScript test runner. Write a harness once, run it in jsdom or any real browser."
+      content="Test harnesses for components and pages: like page objects, for every major JavaScript test runner. Write a harness once. Run it in jsdom or in any real browser."
     />
     <meta property="og:image" content="https://joegaudet.com/harnessed/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -99,8 +99,8 @@
           </div>
           <p class="install-note">Then add the driver package for your runner.</p>
           <p class="fine-print" id="fine-print">
-            * Well, every one with a solid border below. The dashed ones haven't been through the
-            conformance suite yet. Bring snacks.
+            * Each item with a solid border below has run the conformance suite. An item with a
+            dashed border has not run it yet.
           </p>
         </div>
 
@@ -302,7 +302,8 @@
             </svg>
             <h3>Strict by default</h3>
             <p>
-              Ambiguous matches fail loudly, and absence answers immediately, under every driver.
+              Under every driver, a query that matches more than one element fails with an error. A
+              check for absence answers immediately.
             </p>
           </article>
           <article>
@@ -321,8 +322,9 @@
         <p class="eyebrow">Concepts</p>
         <h2>What a harness is</h2>
         <p>
-          A class that drives a component the way a person would, through methods named for what the
-          component <em>does</em>. Tests state intent; the harness owns the DOM wiring.
+          A harness is a class that drives a component the way a person does. The name of each
+          method says what the component <em>does</em>. Tests state intent. The harness owns the DOM
+          wiring.
         </p>
         <pre><code class="language-typescript">@Harness({ host: testId('login-form') })
 class LoginFormHarness extends ComponentHarness {
@@ -344,14 +346,14 @@ class LoginFormHarness extends ComponentHarness {
 }</code></pre>
         <div class="grid">
           <article>
-            <header>jsdom, via Testing Library</header>
+            <header>jsdom, with Testing Library</header>
             <pre><code class="language-tsx">render(&lt;LoginForm /&gt;)
 const form = new LoginFormHarness(dom({ user: userEvent.setup() }))
 await form.signInAs('ada@example.com', 'hunter2')
 expect(await form.error()).toBeNull()</code></pre>
           </article>
           <article>
-            <header>A real browser, via Playwright</header>
+            <header>A real browser, with Playwright</header>
             <pre><code class="language-typescript">const form = new LoginFormHarness(pw(page))
 await form.signInAs('ada@example.com', 'hunter2')
 await expect(form).toBeAbsent()</code></pre>
@@ -370,11 +372,11 @@ await form.error.should.be.null()</code></pre>
         <p class="eyebrow">Mocking</p>
         <h2>One API mock for each runner</h2>
         <p>
-          <code>@harnessed-ts/mock</code> describes the backend a test needs, and each driver
-          intercepts requests its own way: <code>page.route</code> under Playwright,
-          <code>cy.intercept</code> under Cypress, <code>fetch</code> and XHR patched in the page
-          under Testing Library, Ember and Storybook. The same handlers, held to the same
-          conformance catalog, under every runner.
+          <code>@harnessed-ts/mock</code> describes the backend that a test needs. Each driver
+          intercepts requests in its own way. Playwright uses <code>page.route</code>, and Cypress
+          uses <code>cy.intercept</code>. Under Testing Library, Ember and Storybook, the driver
+          patches <code>fetch</code> and XHR in the page. Every runner uses the same handlers, and
+          the same conformance catalog tests them.
         </p>
         <pre><code class="language-typescript">@Api({ base: '/api/users' })
 class UsersApi extends ApiHarness {
@@ -385,14 +387,14 @@ class UsersApi extends ApiHarness {
 }</code></pre>
         <div class="grid">
           <article>
-            <header>jsdom, via Testing Library</header>
+            <header>jsdom, with Testing Library</header>
             <pre><code class="language-tsx">const api = mock(dom({ user }), { scope: '/api/**' })
 await api.use(UsersApi)
 render(&lt;Profile id="1" /&gt;)
 expect(await profile.name()).toBe('Ada')</code></pre>
           </article>
           <article>
-            <header>A real browser, via Playwright</header>
+            <header>A real browser, with Playwright</header>
             <pre><code class="language-typescript">const api = mock(pw(page), { scope: '/api/**' })
 await api.use(UsersApi, { byId: () =&gt; serverError() })
 await profile.goto()
@@ -405,13 +407,14 @@ expect(await profile.error()).toBe('500')</code></pre>
             JSON:API, GraphQL, server-sent events and NDJSON streams, network errors and hangs.
           </li>
           <li>
-            <strong>Nothing goes unanswered by accident</strong>: a request no mock answers fails
-            the test, naming it. Requests are logged with parsed bodies, and every assertion style
-            can check them.
+            <strong>Nothing goes unanswered by accident</strong>: a request that no mock answers
+            fails the test, and the error names the request. A log keeps each request with its
+            parsed body. Every assertion style can check the log.
           </li>
           <li>
-            <strong>Mocks that cannot drift</strong>: validate them against an OpenAPI document or a
-            GraphQL schema, type them from openapi-typescript, replay a HAR, or reuse MSW handlers.
+            <strong>Mocks that cannot drift</strong>: you can validate them against an OpenAPI
+            document or a GraphQL schema. You can type them from openapi-typescript. You can also
+            replay a HAR or reuse MSW handlers.
           </li>
           <li>
             <strong>WebSockets, state and test data</strong>: mocked sockets, per-test state, and
@@ -425,8 +428,9 @@ expect(await profile.error()).toBe('500')</code></pre>
         <p class="eyebrow">In action</p>
         <h2>The same demo in five runners</h2>
         <p>
-          The same <code>demo()</code> function and harness classes, recorded under each runner
-          against a React app and its Ember port. CI runs this demo on every pull request.
+          Each recording below runs the same <code>demo()</code> function and harness classes under
+          a different runner. The app under test is a React app or its Ember port. CI runs this demo
+          on every pull request.
         </p>
         <div class="media-grid">
           <figure>
@@ -481,9 +485,10 @@ expect(await profile.error()).toBe('500')</code></pre>
         <p class="eyebrow">Playground</p>
         <h2>Try it live</h2>
         <p>
-          A harness and its Vitest spec running in jsdom, in your browser on StackBlitz. Edit the
-          test or the form and watch it rerun. Browser runners need a real browser binary, which
-          StackBlitz can't launch, so they're shown as code below.
+          The live example runs a harness and its Vitest spec in jsdom, in your browser, on
+          StackBlitz. Edit the test or the form. The test then runs again. Browser runners need a
+          real browser binary. StackBlitz cannot start one, so the page below shows those runners as
+          code.
         </p>
         <p>
           <!-- An in-page embed needs COOP/COEP headers, which GitHub Pages can't send. -->
@@ -758,7 +763,7 @@ expect(await profile.error()).toBe('500')</code></pre>
 
         <h3>Setup</h3>
         <p>
-          Every runner needs <code>@harnessed-ts/core</code> and standard decorators; see
+          Every runner needs <code>@harnessed-ts/core</code> and standard decorators. See
           <a href="guide/getting-started/installation.md#required-setup">required setup</a>.
         </p>
 
@@ -885,8 +890,9 @@ it('signs in', () =&gt; {
   })
 })</code></pre>
           <p>
-            Or should style: add <code>import '@harnessed-ts/should/register'</code> to the support
-            file. Under Cypress it retries, like Cypress's own <code>.should</code>:
+            Or use should style: add <code>import '@harnessed-ts/should/register'</code> to the
+            support file. Under Cypress, a should assertion retries, like Cypress's own
+            <code>.should</code>:
           </p>
           <pre><code class="language-typescript">cy.harness(LoginFormHarness, async form =&gt; {
   await form.submitIt()
@@ -1003,8 +1009,8 @@ export const WrongPassword: WithHarness&lt;StoryObj&lt;typeof meta&gt;, LoginFor
 }</code></pre>
           <p>
             Ember stories (Embroider and Vite, Ember 6.8 or later) render through
-            <code>@harnessed-ts/storybook/ember</code> under <code>@storybook/html-vite</code>, and
-            every interaction waits for Ember to settle.
+            <code>@harnessed-ts/storybook/ember</code> under <code>@storybook/html-vite</code>.
+            Every interaction waits for Ember to settle.
             <a href="guide/storybook-and-bdd/storybook.md#ember-stories">Ember setup</a>.
           </p>
           <pre><code class="language-typescript">// .storybook/preview.ts
@@ -1024,13 +1030,13 @@ export const Loaded = { parameters: { harnessed: { mocks: [UsersApi] } } }</code
           <article>
             <header><h3>One harness from unit test to end-to-end</h3></header>
             <p>
-              Write selectors once. The harness that drives a component in a jsdom unit test drives
-              the same component in a real browser, so the end-to-end suite never grows a second set
-              of selectors that drifts out of step with the first.
+              Write selectors once. The harness that drives a component in a jsdom unit test also
+              drives it in a real browser. So the end-to-end suite does not need a second set of
+              selectors that can drift from the first.
             </p>
             <p>
-              Behaviour is held to the same rules under every driver: absence answers immediately,
-              single-target operations are strict, and scopes don't leak.
+              Every driver follows the same rules: absence answers immediately, single-target
+              operations are strict, and scopes do not leak.
               <a href="guide/writing-harnesses/cross-driver-guarantees.md">See the guarantees</a>.
             </p>
           </article>
@@ -1038,9 +1044,10 @@ export const Loaded = { parameters: { harnessed: { mocks: [UsersApi] } } }</code
           <article>
             <header><h3>Page objects</h3></header>
             <p>
-              <code>@harnessed-ts/page</code> gives one test object per screen: what it's made of,
-              how to know it has arrived, and how to get there by URL. Pages construct under every
-              driver; only <code>goto()</code> needs one with an address bar.
+              <code>@harnessed-ts/page</code> gives one test object for each screen. The object
+              knows what the screen contains and how to open it by URL. It also knows how to tell
+              that the screen has arrived. You can construct a page under every driver. Only
+              <code>goto()</code> needs a driver with an address bar.
             </p>
             <pre><code class="language-typescript">@Harness({ host: testId('page-checkout') })
 class CheckoutPage extends PageHarness&lt;{ token: string }&gt; {
@@ -1065,14 +1072,15 @@ class CheckoutPage extends PageHarness&lt;{ token: string }&gt; {
           <article>
             <header><h3>Stories that test themselves</h3></header>
             <p>
-              <code>@harnessed-ts/storybook</code> hands every play function its harness. Each
-              harness method shows up as one step in the Interactions panel, with its clicks and
-              keystrokes nested underneath, and Storybook's Vitest addon runs the same plays as
-              tests. React and Ember stories alike.
+              <code>@harnessed-ts/storybook</code> gives every play function its harness. Each
+              harness method shows as one step in the Interactions panel. Its clicks and keystrokes
+              show under that step. Storybook's Vitest addon runs the same plays as tests. React and
+              Ember stories both work this way.
             </p>
             <p>
-              The stories double as end-to-end fixtures: <code>StoryPage</code> opens one by URL
-              from Playwright or any runner that navigates, before or after its play function runs.
+              The stories are also end-to-end fixtures. <code>StoryPage</code> opens a story by URL
+              from Playwright or any runner that navigates. It opens the story before or after its
+              play function runs.
             </p>
             <pre><code class="language-typescript">import * as LoginStories from './LoginForm.stories'
 
@@ -1086,10 +1094,9 @@ await story.harness(LoginFormHarness).signInAs('ada@example.com', 'hunter2')</co
           <article>
             <header><h3>BDD with Gherkin</h3></header>
             <p>
-              <code>@harnessed-ts/gherkin</code> adds a page registry, a
-              <code>{page}</code> parameter type and a world for playwright-bdd, cucumber-js,
-              Cypress cucumber, ember-cli-yadda and Nightwatch. Steps call harness methods, not
-              selectors.
+              <code>@harnessed-ts/gherkin</code> adds a page registry, a <code>{page}</code>
+              parameter type and a world. It works with playwright-bdd, cucumber-js, Cypress
+              cucumber, ember-cli-yadda and Nightwatch. Steps call harness methods, not selectors.
             </p>
             <div class="grid">
               <pre><code class="language-gherkin">Feature: Checkout
@@ -1115,19 +1122,19 @@ Then('the total is {string}', async ({ world }, total) =&gt; {
             <ul>
               <li>
                 <strong><code>@harnessed-ts/mock</code></strong
-                >: one way to mock the API under every runner — handlers, API harnesses, response
-                builders, factories, and checks of what was requested.
+                >: one way to mock the API under every runner. It has handlers, API harnesses,
+                response builders, factories, and checks of the requests.
               </li>
               <li>
                 <strong><code>@harnessed-ts/eslint-plugin</code></strong
-                >: keeps selectors and runner-specific mocks out of tests, and keeps harnesses
-                speaking in behaviours rather than runner or DOM vocabulary.
+                >: keeps selectors and runner-specific mocks out of tests. It also makes harness
+                methods name behaviours, not the terms of a runner or the DOM.
               </li>
               <li>
                 <strong><code>@harnessed-ts/chai</code></strong> and
                 <strong><code>@harnessed-ts/qunit</code></strong
                 >: <code>absent</code>, <code>selected</code> and <code>readAs</code> assertions,
-                and checks of mocked requests, for runners that don't use
+                and checks of mocked requests, for runners that do not use
                 <code>expect.extend</code>.
               </li>
               <li>
@@ -1152,13 +1159,12 @@ export default [harnessed.configs.recommended]</code></pre>
           </article>
         </div>
         <p>
-          Building in Ember?
-          <a href="https://joegaudet.com/ember-formwright/">Formwright</a> (forms) and
+          For Ember, <a href="https://joegaudet.com/ember-formwright/">Formwright</a> (forms) and
           <a href="https://joegaudet.com/ember-joinery/">Joinery</a> (shadcn/ui components) ship a
-          harness class for every field and component they render, so their tests read the same way.
-          Behaviour modelled as a statechart?
+          harness class for each field and component they render. So their tests read the same way.
+          If a statechart models the behaviour,
           <a href="https://joegaudet.com/switchyard/">switchyard</a> turns every path through the
-          machine into a test that drives the UI through your harness.
+          machine into a test. Each test drives the UI through your harness.
         </p>
       </section>
     </main>

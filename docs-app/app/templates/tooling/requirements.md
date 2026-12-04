@@ -1,8 +1,8 @@
 # Requirements
 
-Node ≥ 22.12 (≥ 22.19 for `@harnessed-ts/webdriverio`, WebdriverIO 10's own floor)
-and TypeScript ≥ 5.2. Published as ESM and CJS. Each driver's runner is a peer
-dependency, with these floors:
+The packages need Node ≥ 22.12 (≥ 22.19 for `@harnessed-ts/webdriverio`, WebdriverIO 10's own floor)
+and TypeScript ≥ 5.2. They ship as ESM and CJS. Each driver's runner is a peer dependency, with
+these floors:
 
 | Package                        | Peer floor                                                                                                                  |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |

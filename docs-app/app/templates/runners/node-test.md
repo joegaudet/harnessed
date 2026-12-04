@@ -5,10 +5,10 @@ npm i -D @harnessed-ts/core @harnessed-ts/dom @harnessed-ts/chai chai esbuild \
   @testing-library/dom @testing-library/user-event jsdom global-jsdom
 ```
 
-Node's own test runner, on jsdom, with harnesses loaded straight from
-TypeScript. Two `--import` flags do the setup: `global-jsdom/register` installs
-the DOM, and `@harnessed-ts/core/register` hands `.ts` and `.tsx` files to esbuild,
-which strips the types, lowers decorators and `accessor`, and compiles JSX:
+node:test is Node's own test runner. Here it runs on jsdom and loads harnesses straight from
+TypeScript. Two `--import` flags do the setup. `global-jsdom/register` installs the DOM.
+`@harnessed-ts/core/register` gives `.ts` and `.tsx` files to esbuild. esbuild strips the types,
+lowers decorators and `accessor`, and compiles JSX:
 
 ```bash
 node --test --import global-jsdom/register --import @harnessed-ts/core/register "tests/**/*.test.tsx"
@@ -34,15 +34,15 @@ it('signs in', async () => {
 ```
 
 node:test has no `expect`, so assertions come through
-[`@harnessed-ts/chai`](https://github.com/joegaudet/harnessed/blob/main/packages/chai/README.md). The register hook resolves
-extensionless and NodeNext `./x.js` imports to the TypeScript file. Everything
-in [Testing Library](testing-library.md) about jsdom applies.
-`mock.timers` from `node:test` is not something Testing Library's waits know
-about; prefer real timers in harness-driven tests.
+[`@harnessed-ts/chai`](https://github.com/joegaudet/harnessed/blob/main/packages/chai/README.md).
+The register hook resolves extensionless and NodeNext `./x.js` imports to the TypeScript file.
+Everything in [Testing Library](testing-library.md) about jsdom also applies here. Testing Library's
+waits do not know about `mock.timers` from `node:test`. So prefer real timers in harness-driven
+tests.
 
-**Should style:** `npm i -D @harnessed-ts/should`, then add a third flag,
-`--import @harnessed-ts/should/register`, or import it at the top of the test
-file. Every harness and target gets a `.should`. Await each assertion:
+**Should style:** run `npm i -D @harnessed-ts/should`. Then add a third flag,
+`--import @harnessed-ts/should/register`, or import the module at the top of the test file. Every
+harness and target gets a `.should`. Await each assertion:
 
 ```ts
 await form.error.should.be.null() // expect(await form.error()).toBeNull()

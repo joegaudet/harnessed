@@ -25,14 +25,13 @@ npm i -D @harnessed-ts/chai         # expect(x).to.be.absent — Mocha, Cypress
 npm i -D @harnessed-ts/should       # await form.error.should.be.null()
 ```
 
-`@harnessed-ts/core` depends on no driver. A jsdom-only project never resolves
-Playwright, and a Cypress project never resolves Puppeteer. Each runner's page
-under Runners lists exactly what it needs.
+`@harnessed-ts/core` depends on no driver. A jsdom-only project never resolves Playwright. A Cypress
+project never resolves Puppeteer. Each runner's page under Runners lists exactly what that runner
+needs.
 
 ## Required setup
 
-Standard decorators and `accessor` fields are the authoring surface, and they need
-two things.
+You write harnesses with standard decorators and `accessor` fields. These need two things.
 
 **1. Three compiler options.** Extend the shipped config to get them:
 
@@ -44,9 +43,8 @@ two things.
 }
 ```
 
-**2. A transform that lowers them.** No JavaScript runtime can parse `accessor`
-yet, and Vite's default transform passes it through untouched. Add the plugin
-first in the list:
+**2. A transform that lowers them.** No JavaScript runtime can parse `accessor` yet. Vite's default
+transform does not change it. Add the plugin first in the list:
 
 ```ts
 import { harnessedDecorators } from '@harnessed-ts/core/vite'
@@ -56,22 +54,21 @@ export default defineConfig({
 })
 ```
 
-Both your Vite config and your Vitest config need it. Playwright's own transform
-handles decorators already, so its config does not. Without Vite, the same
-lowering comes as a loader: `node --import @harnessed-ts/core/register` for
-node:test, and the `@harnessed-ts/core/bun` preload for `bun test` (see
-[node:test](../runners/node-test.md) and [Bun](../runners/bun.md)).
+Both your Vite config and your Vitest config need it. Playwright's own transform handles decorators
+already, so its config does not. Without Vite, a loader does the same lowering. Use
+`node --import @harnessed-ts/core/register` for node:test, and the `@harnessed-ts/core/bun` preload
+for `bun test` (see [node:test](../runners/node-test.md) and [Bun](../runners/bun.md)).
 
-> Omitting either step fails at runtime, not at typecheck: every decorated field
-> becomes a syntax error or silently loses its getter.
+> If you omit one of the two steps, the failure comes at runtime, not at typecheck. Each decorated
+> field becomes a syntax error or loses its getter with no error.
 
-**Ember, and any app compiled by Babel with legacy decorators.** Your app's
-`@tracked`, `@service` and `@action` only work with the legacy transform, so it
-cannot switch wholesale. `@harnessed-ts/core/babel` claims harness files only —
-`*.harness.*` and `*.page.*` files, and anything under a `harness/` or
-`harnesses/` directory, matched against the path relative to the Babel root —
-and compiles them with the standard transform before the app's own decorator
-plugins see them. Everything else is left alone. List it first:
+**Ember, and any app compiled by Babel with legacy decorators.** Your app's `@tracked`, `@service`
+and `@action` need the legacy transform. So the app cannot switch all its files at once.
+
+`@harnessed-ts/core/babel` takes only harness files: `*.harness.*` and `*.page.*` files, and each
+file under a `harness/` or `harnesses/` directory. It matches these names against the path relative
+to the Babel root. It compiles these files with the standard transform before the app's own
+decorator plugins see them. It does not change other files. List it first:
 
 ```js
 // babel.config.cjs — Embroider + Vite (the Ember 6+ blueprint)
@@ -92,15 +89,15 @@ const app = new EmberApp(defaults, {
 npm i -D @babel/plugin-proposal-decorators @babel/plugin-transform-typescript @babel/plugin-transform-class-static-block
 ```
 
-Babel 7.24 or later. If your harnesses live elsewhere, or your app's own
-legacy-decorated files happen to use one of those names, pass
-`[require.resolve('@harnessed-ts/core/babel'), { include: ['tests/pages/'] }]` —
-strings match as substrings of the root-relative path; RegExps work too.
+The plugin needs Babel 7.24 or later. If your harnesses are in a different place, pass
+`[require.resolve('@harnessed-ts/core/babel'), { include: ['tests/pages/'] }]`. Also pass it if your
+app's own legacy-decorated files use one of those names. A string matches as a substring of the
+root-relative path. A RegExp also works.
 
-Type-checking needs the same split: an Ember `tsconfig.json` sets
-`experimentalDecorators`, under which `accessor` fields cannot be decorated. Give
-the harness directory a project of its own and reference it from the app's, then
-check with `ember-tsc --build` (or `tsc --build`):
+Type-checking needs the same split. An Ember `tsconfig.json` sets `experimentalDecorators`, and with
+that option you cannot decorate `accessor` fields. Give the harness directory its own project.
+Reference that project from the app's project. Then check with `ember-tsc --build` (or
+`tsc --build`):
 
 ```jsonc
 // tests/harness/tsconfig.json
