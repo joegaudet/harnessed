@@ -1,0 +1,39 @@
+{
+  "title": "harnessed knowledge base",
+  "owner": "Joe Gaudet",
+  "groups": [
+    {
+      "id": "feature-plans",
+      "title": "Feature plans",
+      "summary": "The plans of the features of harnessed: the runners, the frameworks, API mocking, should assertions, the website and the guide."
+    }
+  ],
+  "place": {
+    "prd/2026-10-06-harnessed-multi-runner-support": {
+      "group": "feature-plans"
+    },
+    "prd/2026-10-14-harnessed-github-pages-homepage": {
+      "group": "feature-plans"
+    },
+    "prd/2026-10-28-harnessed-missing-libraries": {
+      "group": "feature-plans"
+    },
+    "prd/2026-10-30-harnessed-api-mocking": {
+      "group": "feature-plans"
+    },
+    "prd/2026-10-30-harnessed-guide": {
+      "group": "feature-plans"
+    },
+    "prd/2026-11-22-harnessed-should-assertions": {
+      "group": "feature-plans"
+    },
+    "prd/2026-11-22-harnessed-method-should": {
+      "group": "feature-plans"
+    }
+  },
+  "published": {},
+  "up": {
+    "title": "Ember Workbench",
+    "url": "https://ember-workbench.dev/knowledge-base/"
+  }
+}

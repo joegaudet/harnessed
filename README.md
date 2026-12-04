@@ -5,7 +5,7 @@ too. One API that runs under every major JavaScript test runner: Testing Library
 Playwright, Ember, Cypress, WebdriverIO, Vitest browser mode, Puppeteer,
 TestCafe, Nightwatch, node:test and Bun, with Gherkin on top, and inside Storybook's play functions.
 
-**Website:** [joegaudet.com/harnessed](https://joegaudet.com/harnessed/) · **Guide:** [joegaudet.com/harnessed/guide](https://joegaudet.com/harnessed/guide/)
+**Website:** [joegaudet.com/harnessed](https://joegaudet.com/harnessed/) · **Guide:** [joegaudet.com/harnessed/guide](https://joegaudet.com/harnessed/guide/) · **Plans:** [joegaudet.com/harnessed/docs](https://joegaudet.com/harnessed/docs/index.html)
 
 A **harness** is a class that lets a test drive a component the way a person would,
 through methods named for what the component _does_. Tests state intent; the

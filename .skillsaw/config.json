@@ -1,0 +1,11 @@
+{
+  "livery": {
+    "name": "harnessed",
+    "logo": "docs/site/logo.svg",
+    "accent": "#7c3aed",
+    "accentDark": "#a78bfa"
+  },
+  "tracker": {
+    "pagesUrl": "https://joegaudet.com/harnessed"
+  }
+}
