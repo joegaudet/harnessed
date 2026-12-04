@@ -18,36 +18,36 @@
 | [TestCafe](../runners/testcafe.md)                          | `testcafe`       | ✓                               | ✓                                             | `t.expect`, Chai          | —                                                                                   | ✓ request hook¹ ²                     | same-origin                      | ✓                                                         |
 | [Storybook](../storybook-and-bdd/storybook.md)              | `storybook`      | ✓ in `play()`                   | ✓ `StoryPage`, from any runner that navigates | `storybook/test` `expect` | —                                                                                   | ✓ `parameters.harnessed.mocks`        | same-origin                      | ✓ React and Ember                                         |
 
-Every package is `@harnessed-ts/<name>`. "Conformance" means the shared catalog in
-`packages/conformance` runs, unchanged, under that runner on every pull request —
-see [Cross-driver guarantees](../writing-harnesses/cross-driver-guarantees.md). Where a cell names
-frameworks, the catalog runs once per fixture: the React original and its ports,
-each held to the same markup (see [UI frameworks](support-matrix.md#ui-frameworks)). Playwright
-and Cypress e2e drive each port built by Vite and served as an app in a real
-browser. "Constructs; no
-navigation": a page builds and reads under that runner, but `goto()` and the URL
-members are refused, since there is no address bar (`urlFor()` still works).
-`HarnessedWorld`, the cucumber-js adapter, takes any env; CI runs it with
-Playwright. Storybook runs it three ways, for React and again for Ember: as
-portable stories, through `StoryPage` under Playwright, and the stories' own play
-functions through its Vitest addon.
+Every package is `@harnessed-ts/<name>`. "Conformance" means that the shared catalog in
+`packages/conformance` runs, unchanged, under that runner on every pull request. See
+[Cross-driver guarantees](../writing-harnesses/cross-driver-guarantees.md). Where a cell names
+frameworks, the catalog runs once for each fixture: the React original and its ports. Each port has
+the same markup as the original (see [UI frameworks](support-matrix.md#ui-frameworks)).
 
-"Mocking" is [`@harnessed-ts/mock`](../mocking/mocking-apis.md): the same handlers under every
-runner, held to the shared mock catalog. ¹ A streamed body arrives in one piece
-(every event still arrives). ² No WebSockets. WebdriverIO mocks over WebDriver
-BiDi, its default; a Classic session refuses with a readable error.
+Vite builds and serves each port as an app. Playwright and Cypress e2e drive that app in a real
+browser. "Constructs; no navigation" means that a page builds and reads under that runner. But the
+driver refuses `goto()` and the URL members, because there is no address bar (`urlFor()` still
+works). `HarnessedWorld`, the cucumber-js adapter, takes any env. CI runs it with Playwright.
+
+Storybook runs the catalog in three ways, for React and again for Ember. The catalog runs as
+portable stories and through `StoryPage` under Playwright. Storybook's Vitest addon also runs the
+stories' own play functions.
+
+"Mocking" is [`@harnessed-ts/mock`](../mocking/mocking-apis.md). It uses the same handlers under
+every runner, and the shared mock catalog tests them. ¹ A streamed body arrives in one piece (every
+event still arrives). ² No WebSockets. WebdriverIO mocks over WebDriver BiDi, its default. A Classic
+session refuses with a readable error.
 
 ## UI frameworks
 
-A harness queries the DOM, not a framework, so nothing in one is tied to React
-or Ember. What earns a ✓ here is a fixture written in that framework and a
-conformance run against it.
+A harness queries the DOM, not a framework. So no part of a harness is tied to React or Ember. A
+framework gets a ✓ here when it has its own fixture and a conformance run against that fixture.
 
-| Framework | Status | Covered by                                                                                                                                                                                                                                                                                                                                                                                                     |
-| --------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| React     | ✓      | The conformance fixture, `packages/conformance/fixture`, is a React app. Every runner above except Ember's drives it.                                                                                                                                                                                                                                                                                          |
-| Ember     | ✓      | A Glimmer copy of that fixture in `test-apps/ember-vite` and `test-apps/ember-classic`, held to the React fixture's markup by a fixture-parity test. ember-qunit, ember-exam and Vitest browser run the catalog against it, Playwright and Cypress e2e run it against the built app (`test-apps/playwright-ember`, `test-apps/cypress-ember`), and Storybook runs it as stories (`test-apps/storybook-ember`). |
-| Vue       | ✓      | A Vue 3.5 port in `test-apps/vue`, held to the React fixture by the same parity test. Testing Library (`@testing-library/vue`), Vitest browser mode, Cypress component and Playwright (`test-apps/playwright-frameworks`) run the catalog against it. See [Vue](../frameworks/vue.md).                                                                                                                         |
-| Solid     | ✓      | A Solid port in `test-apps/solid`: Testing Library (`@solidjs/testing-library`), Vitest browser mode and Playwright. Cypress has no official Solid mount, so no component run. See [Solid](../frameworks/solid.md).                                                                                                                                                                                            |
-| Svelte    | ✓      | A Svelte 5 port in `test-apps/svelte`: Testing Library (`@testing-library/svelte`), Vitest browser mode, Cypress component and Playwright. See [Svelte](../frameworks/svelte.md).                                                                                                                                                                                                                              |
-| Angular   | ✓      | A zoneless, standalone Angular port in `test-apps/angular`, built with the Analog Vite plugin. The [`angular` driver](../frameworks/angular.md) runs the catalog under Vitest on jsdom and in Vitest browser mode, Playwright runs it against the built app, and Cypress component testing mounts it.                                                                                                          |
+| Framework | Status | Covered by                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| --------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React     | ✓      | The conformance fixture, `packages/conformance/fixture`, is a React app. Every runner above except Ember's drives it.                                                                                                                                                                                                                                                                                                         |
+| Ember     | ✓      | A Glimmer copy of that fixture in `test-apps/ember-vite` and `test-apps/ember-classic`. A fixture-parity test holds it to the React fixture's markup. ember-qunit, ember-exam and Vitest browser run the catalog against it. Playwright and Cypress e2e run the catalog against the built app (`test-apps/playwright-ember`, `test-apps/cypress-ember`). Storybook runs the catalog as stories (`test-apps/storybook-ember`). |
+| Vue       | ✓      | A Vue 3.5 port in `test-apps/vue`. The same parity test holds it to the React fixture. Testing Library (`@testing-library/vue`), Vitest browser mode, Cypress component and Playwright (`test-apps/playwright-frameworks`) run the catalog against it. See [Vue](../frameworks/vue.md).                                                                                                                                       |
+| Solid     | ✓      | A Solid port in `test-apps/solid`: Testing Library (`@solidjs/testing-library`), Vitest browser mode and Playwright. Cypress has no official Solid mount, so there is no component run. See [Solid](../frameworks/solid.md).                                                                                                                                                                                                  |
+| Svelte    | ✓      | A Svelte 5 port in `test-apps/svelte`: Testing Library (`@testing-library/svelte`), Vitest browser mode, Cypress component and Playwright. See [Svelte](../frameworks/svelte.md).                                                                                                                                                                                                                                             |
+| Angular   | ✓      | A zoneless, standalone Angular port in `test-apps/angular`. The Analog Vite plugin builds it. The [`angular` driver](../frameworks/angular.md) runs the catalog under Vitest on jsdom and in Vitest browser mode. Playwright runs the catalog against the built app. Cypress component testing mounts the port.                                                                                                               |

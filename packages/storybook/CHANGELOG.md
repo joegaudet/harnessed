@@ -1,5 +1,15 @@
 # @harnessed-ts/storybook
 
+## 0.11.0
+
+### Patch Changes
+
+- Updated dependencies [62a5406]
+  - @harnessed-ts/core@0.11.0
+  - @harnessed-ts/dom@0.11.0
+  - @harnessed-ts/mock@0.11.0
+  - @harnessed-ts/page@0.11.0
+
 ## 0.10.0
 
 ### Patch Changes

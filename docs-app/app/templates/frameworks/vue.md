@@ -1,7 +1,7 @@
 # Vue
 
-Nothing about a harness changes. Render with `@testing-library/vue` and build the
-env as for any Testing Library test:
+Nothing about a harness changes. Render with `@testing-library/vue`. Then build the env as for any
+Testing Library test:
 
 ```ts
 // vite.config.ts / vitest.config.ts: harnessedDecorators() first
@@ -20,7 +20,7 @@ const form = new LoginFormHarness(
 await form.signInAs('ada@example.com', 'hunter2')
 ```
 
-`<Teleport to="body">` content is reachable from a `{ global: true }` field. In
-Vitest browser mode, `await render(LoginForm)` from `vitest-browser-vue`, then
-`vitestBrowser({ container: baseElement })`. Vue does not add `px` to numbers in
-a style object, so write `'12px'` where a layout depends on it.
+A `{ global: true }` field can reach `<Teleport to="body">` content. In Vitest browser mode, use
+`await render(LoginForm)` from `vitest-browser-vue`. Then use
+`vitestBrowser({ container: baseElement })`. Vue does not add `px` to numbers in a style object. So
+write `'12px'` where a layout depends on the value.

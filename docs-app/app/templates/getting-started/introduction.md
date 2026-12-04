@@ -1,14 +1,13 @@
 # Introduction
 
-Test harnesses for components and pages: like page objects, but for components
-too. One API that runs under every major JavaScript test runner: Testing Library,
-Playwright, Ember, Cypress, WebdriverIO, Vitest browser mode, Puppeteer,
-TestCafe, Nightwatch, node:test and Bun, with Gherkin on top, and inside Storybook's play functions.
+Test harnesses for components and pages: like page objects, but for components too. One API runs
+under every major JavaScript test runner: Testing Library, Playwright, Ember, Cypress, WebdriverIO,
+Vitest browser mode, Puppeteer, TestCafe, Nightwatch, node:test and Bun. It also runs under Gherkin
+steps and inside Storybook's play functions.
 
-A **harness** is a class that lets a test drive a component the way a person would,
-through methods named for what the component _does_. Tests state intent; the
-harness owns the DOM wiring. Write the harness once and it works in a fast jsdom
-unit test and in a real browser.
+A **harness** is a class that drives a component for a test, the way a person does. The name of each
+method says what the component _does_. Tests state intent. The harness owns the DOM wiring. Write
+the harness once. It then works in a fast jsdom unit test and in a real browser.
 
 ```ts
 @Harness({ host: testId('login-form') })
@@ -48,10 +47,10 @@ await form.should.be.absent()
 
 ## Why
 
-- Tests stop knowing about DOM structure, CSS classes, and internal state.
+- Tests do not know about DOM structure, CSS classes, and internal state.
 - Tests read as a list of things the component can do.
-- One harness serves every level of the pyramid — no second set of selectors for
-  the browser suite that drifts out of step with the first.
+- One harness serves every level of the test pyramid. The browser suite has no second set of
+  selectors that can get out of step with the first.
 
 Inspired by [Angular CDK Component Harnesses][cdk],
 [ember-test-fixture][etf], and [Playwright Page Object Models][pom].

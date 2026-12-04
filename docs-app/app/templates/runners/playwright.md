@@ -20,15 +20,14 @@ test('checks out', async ({ page }) => {
 })
 ```
 
-Queries become Locators, so waiting and strictness are Playwright's own, and
-frames — cross-origin included — are entered with `frameLocator()`.
-`isVisible()` is Playwright's layout check, and answers at once. For a Gherkin
-suite, see [Gherkin](../storybook-and-bdd/gherkin.md); for a backend-free suite,
-[`createApiStubs`](../mocking/create-api-stubs.md).
+Queries become Locators, so waiting and strictness are Playwright's own. The driver enters frames,
+cross-origin frames included, with `frameLocator()`. `isVisible()` is Playwright's layout check, and
+answers at once. For a Gherkin suite, see [Gherkin](../storybook-and-bdd/gherkin.md). For a
+backend-free suite, see [`createApiStubs`](../mocking/create-api-stubs.md).
 
-**Should style:** `npm i -D @harnessed-ts/should`, then import
-`@harnessed-ts/should/register` from the test file, or the module that declares
-your fixtures. Every harness and target gets a `.should`. Await each assertion:
+**Should style:** run `npm i -D @harnessed-ts/should`. Then import `@harnessed-ts/should/register`
+from the test file, or from the module that declares your fixtures. Every harness and target gets a
+`.should`. Await each assertion:
 
 ```ts
 await form.error.should.be.null() // expect(await form.error()).toBeNull()
@@ -38,4 +37,5 @@ await page.banner.should.be.absent() // a @ChildHarness, or form.self
 
 See [Should assertions](../writing-harnesses/should-assertions.md).
 
-**Mocking:** `mock(pw(page))` from `@harnessed-ts/playwright/mock`, before `goto()` — see [Mocking APIs](../mocking/mocking-apis.md).
+**Mocking:** call `mock(pw(page))` from `@harnessed-ts/playwright/mock` before `goto()`. See
+[Mocking APIs](../mocking/mocking-apis.md).

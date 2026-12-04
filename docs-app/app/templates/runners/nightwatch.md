@@ -4,10 +4,10 @@
 npm i -D @harnessed-ts/core @harnessed-ts/nightwatch @harnessed-ts/chai chai # Nightwatch 3
 ```
 
-Build the env from Nightwatch's `browser` and hand it to any harness or page.
-Assert with `@harnessed-ts/chai`, on Chai's own `expect`, not the `expect`
-global Nightwatch installs for its element assertions. The same spec runs under
-Nightwatch's own runner and under its Mocha runner (`test_runner: { type: 'mocha' }`):
+Build the env from Nightwatch's `browser`. Then give it to any harness or page. Assert with
+`@harnessed-ts/chai`, on Chai's own `expect`. Do not use the `expect` global that Nightwatch
+installs for its element assertions. The same spec runs under Nightwatch's own runner and under its
+Mocha runner (`test_runner: { type: 'mocha' }`):
 
 ```ts
 import { harnessedChai } from '@harnessed-ts/chai'
@@ -26,26 +26,24 @@ describe('sign in', function () {
 })
 ```
 
-The shared resolver is injected into each document on first use, through
-selenium-webdriver's `executeScript` on `browser.driver`, and `testIdAttribute`
-travels with every call. Actions are the WebElement's and the Actions API's.
-Differences from the other drivers:
+The driver injects the shared resolver into each document on first use, through selenium-webdriver's
+`executeScript` on `browser.driver`. `testIdAttribute` travels with every call. Actions use the
+WebElement and the Actions API. Differences from the other drivers:
 
-- **Frames** are entered with `switchTo().frame()` and left afterwards, so
+- **Frames**: the driver enters a frame with `switchTo().frame()` and leaves it afterwards. So
   cross-origin frames work.
-- **`isVisible()`** is the shared layout check made in the page (Playwright's
-  rule), not selenium's `isDisplayed()`: `opacity: 0` is visible.
-- **`currentUrl`** is the top-level URL as of the driver's last round-trip.
-  After an in-app navigation, `await page.assertPathname(...)` before reading it.
-- **`goto()`** resolves a relative path against `launch_url`. Without one it is refused.
+- **`isVisible()`** is the shared layout check in the page (Playwright's rule), not selenium's
+  `isDisplayed()`. An `opacity: 0` node is visible.
+- **`currentUrl`** is the top-level URL as of the driver's last round-trip. After an in-app
+  navigation, `await page.assertPathname(...)` before you read it.
+- **`goto()`** resolves a relative path against `launch_url`. Without one, the driver refuses the
+  call.
 - **`press()`** takes Playwright's key names and `+` chords.
-- **`upload()`** writes each file to disk first: the browser must share the
-  test's file system.
+- **`upload()`** first writes each file to disk. So the browser must share the test's file system.
 
-**Should style:** `npm i -D @harnessed-ts/should`, then import
-`@harnessed-ts/should/register` from the top of each test file, or a module your
-globals file imports. Every harness and target gets a `.should`. Await each
-assertion:
+**Should style:** run `npm i -D @harnessed-ts/should`. Then import `@harnessed-ts/should/register`
+from the top of each test file, or from a module that your globals file imports. Every harness and
+target gets a `.should`. Await each assertion:
 
 ```ts
 await form.error.should.be.null() // expect(await form.error()).toBeNull()
@@ -57,24 +55,23 @@ See [Should assertions](../writing-harnesses/should-assertions.md).
 
 ## Component testing
 
-`@nightwatch/react` and `@nightwatch/vue` mount a component through Vite. Mount,
-then build the env as in e2e:
+`@nightwatch/react` and `@nightwatch/vue` mount a component through Vite. Mount the component. Then
+build the env as in e2e:
 
 ```ts
 await browser.mountComponent('/src/LoginForm.tsx')
 const form = new LoginFormHarness(nightwatch(browser))
 ```
 
-Under React 19, point the plugin's generated mount script at `react-dom/client`
-(see `test-apps/nightwatch-ct/vite.react.config.ts`): `@nightwatch/react` 3.1
-otherwise falls back to `ReactDOM.render`, which React 19 removed.
-`@nightwatch/vue` imports `@vue/test-utils` from the app's own `node_modules`, so
-install it there.
+Under React 19, point the plugin's generated mount script at `react-dom/client` (see
+`test-apps/nightwatch-ct/vite.react.config.ts`). Otherwise `@nightwatch/react` 3.1 falls back to
+`ReactDOM.render`, which React 19 removed. `@nightwatch/vue` imports `@vue/test-utils` from the
+app's own `node_modules`, so install it there.
 
 ## Gherkin (Nightwatch's Cucumber runner)
 
-Nightwatch launches a browser per scenario in its own `Before`.
-`Before(nightwatchEnv)` turns it into the world's env:
+Nightwatch starts a browser for each scenario in its own `Before`.
+`Before(nightwatchEnv)` turns that browser into the world's env:
 
 ```ts
 import { Before, setWorldConstructor, When } from '@cucumber/cucumber'
