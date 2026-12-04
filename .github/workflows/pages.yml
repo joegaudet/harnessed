@@ -1,13 +1,16 @@
 name: pages
 
-# Publishes docs/site, with the README's GIFs from docs/media and the guide built from
-# docs-app into guide/, to GitHub Pages.
+# Publishes docs/site, with the README's GIFs from docs/media, the guide built from
+# docs-app into guide/ and the skillsaw knowledge base (docs/prd, docs/index.html) into
+# docs/, to GitHub Pages.
 on:
   push:
     branches: [main]
     paths:
       - 'docs/site/**'
       - 'docs/media/**'
+      - 'docs/prd/**'
+      - 'docs/index.html'
       - 'docs-app/**'
       - 'packages/*/src/**'
       - '.github/workflows/pages.yml'
@@ -43,6 +46,7 @@ jobs:
           mkdir -p _site/media
           cp -R docs/site/. _site/
           cp docs/media/*.gif _site/media/
+          mkdir -p _site/docs && cp -R docs/prd docs/index.html _site/docs/
           cp -R docs-app/dist _site/guide
           # Deep links into the guide land on Pages' 404; the app routes them.
           cp docs-app/dist/index.html _site/404.html

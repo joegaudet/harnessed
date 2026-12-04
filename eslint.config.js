@@ -21,6 +21,8 @@ export default tseslint.config(
       'docs-app/**',
       // The Ember Workbench footer kit: a copy, checked by scripts/workbench-footer.test.mjs.
       'scripts/workbench-footer/**',
+      // skillsaw pages: the skillsaw CLI writes them and docs/prd/_assets/.
+      'docs/prd/**',
     ],
   },
   js.configs.recommended,
