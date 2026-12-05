@@ -39,6 +39,15 @@ await checkout.goto()
   (`@harnessed-ts/mock/graphql`) or a Standard Schema; typed routes with
   `typedApi`; HAR replay and recording; MSW handlers with `useMsw`; WebSockets
   with `api.ws()`.
+- **Mirage** (`@harnessed-ts/mock/mirage`, with `miragejs` installed):
+  `mirage(env, server)` puts harnessed handlers ahead of a Mirage server's
+  routes, so a suite can move off Mirage one route at a time. Unmatched
+  requests go to Mirage, then to `onUnhandled`; handlers read and write
+  `server.schema`, and `serialize(server, model)` answers in Mirage's shape.
+  Pass `onUnhandled` through `mirage()`, not `api.configure()`, which would
+  replace the Mirage fallback. In-page runners only: `cy.intercept` never sees
+  a request Pretender caught, and routes Mirage marks `passthrough()` never
+  reach harnessed.
 - **`resetMocks()`** ends every mock after a test;
   `@harnessed-ts/mock/vitest` is a Vitest setup file that does it.
 

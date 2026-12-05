@@ -40,6 +40,7 @@ export default defineConfig({
     'src/remote-page.ts',
     'src/graphql-schema.ts',
     'src/vitest.ts',
+    'src/mirage.ts',
   ],
   format: ['esm', 'cjs'],
   target: 'es2022',
@@ -47,6 +48,6 @@ export default defineConfig({
   sourcemap: true,
   clean: false,
   treeshake: true,
-  external: [/^@harnessed-ts\//, /^@mswjs\//, 'graphql', /^node:/, 'vitest'],
+  external: [/^@harnessed-ts\//, /^@mswjs\//, 'graphql', 'miragejs', /^node:/, 'vitest'],
   esbuildPlugins: [bundleAsText],
 })

@@ -818,7 +818,19 @@ export function mock<State = unknown>(
   env: EnvConfig,
   options?: MockOptions<State>,
 ): ApiMock<State> {
-  const transport = transportFor(env)
+  return mockWith(env, transportFor(env), options)
+}
+
+/**
+ * `mock()` over a transport the caller names instead of the env's driver: for an
+ * addon such as `@harnessed-ts/mock/mirage` whose network is a fake server, not
+ * the driver's. Not part of the public entry.
+ */
+export function mockWith<State = unknown>(
+  env: EnvConfig,
+  transport: MockTransport,
+  options?: MockOptions<State>,
+): ApiMock<State> {
   const key = transport.key(env)
   const registry = globals()
   let api = registry.mocks.get(key) as ApiMock<State> | undefined
