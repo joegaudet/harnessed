@@ -1209,6 +1209,89 @@ Where Ember differs from the other drivers:
 
 **Mocking:** `setupMocks(hooks)` and `mock(ember())` from `@harnessed-ts/ember/mock`; it sits on top of Mirage, so what no mock answers still reaches it — see [Mocking APIs](#mocking-apis).
 
+### With or without Veneer
+
+[Veneer](https://joegaudet.com/veneer/), a distribution of Ember, is not released yet, and no
+Veneer package is on npm. The harnessed packages do not need Veneer. They work the same in a
+stock Ember app, and they do not depend on Veneer. The examples use this harness:
+
+```ts
+// tests/harness/tag-list.harness.ts
+import { ByRole, ComponentHarness, Harness, testId, type Query } from '@harnessed-ts/core'
+
+@Harness({ host: testId('tag-list') })
+export class TagListHarness extends ComponentHarness {
+  @ByRole('listitem') private accessor items!: Query
+
+  async tags(): Promise<string[]> {
+    return this.items.texts()
+  }
+}
+```
+
+Veneer adds array and object literals to templates. A rendering test can use them for the
+arguments of a component.
+
+Without Veneer (stock Ember):
+
+```gts
+import { array } from '@ember/helper'
+import { render } from '@ember/test-helpers'
+import { ember } from '@harnessed-ts/ember'
+import TagList from 'my-app/components/tag-list'
+import { TagListHarness } from '../harness/tag-list.harness'
+
+test('it shows each tag', async function () {
+  await render(<template><TagList @tags={{array "ember" "vite"}} /></template>)
+  await new TagListHarness(ember()).tags.should.eql(['ember', 'vite'])
+})
+```
+
+With Veneer:
+
+<!-- prettier-ignore -->
+```gts
+import { render } from '@ember/test-helpers'
+import { ember } from '@harnessed-ts/ember'
+import TagList from 'my-app/components/tag-list'
+import { TagListHarness } from '../harness/tag-list.harness'
+
+test('it shows each tag', async function () {
+  await render(<template><TagList @tags={{["ember", "vite"]}} /></template>)
+  await new TagListHarness(ember()).tags.should.eql(['ember', 'vite'])
+})
+```
+
+The Veneer compiler changes the literal to `(array "ember" "vite")` before Ember compiles the
+template. Its plugin, `veneerLiterals()`, is for Vite, so use it in an Embroider + Vite app.
+
+Without Veneer (stock Ember), the rendering test above renders the component in the browser.
+
+With Veneer, the render sidecar can also render the page on the server. A Vitest test in jsdom
+can read that HTML with the same harness:
+
+```ts
+import { dom } from '@harnessed-ts/dom'
+import userEvent from '@testing-library/user-event'
+import { it } from 'vitest'
+import { TagListHarness } from './harness/tag-list.harness'
+
+it('the server render shows each tag', async () => {
+  // Start it first: npx veneer-sidecar dist/ssr/ssr.js --port 4300 --host 127.0.0.1
+  const response = await fetch('http://127.0.0.1:4300/render', {
+    method: 'POST',
+    body: JSON.stringify({ url: '/tags', headers: {}, props: { tags: ['ember', 'vite'] } }),
+  })
+  document.body.innerHTML = (await response.json()).body
+  const list = new TagListHarness(dom({ user: userEvent.setup(), container: document.body }))
+  await list.tags.should.eql(['ember', 'vite'])
+})
+```
+
+`dom()` takes any element as its `container`, so a harness can read static HTML, as the tests of
+`@harnessed-ts/should` do. The HTML has no running app: read it, but do not click or fill. The
+two Veneer examples are not tested: no test here starts the compiler or the sidecar.
+
 ## Using with Cypress
 
 ```bash
