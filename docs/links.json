@@ -1,0 +1,57 @@
+{
+  "issues": {},
+  "items": {},
+  "pages": {
+    "prd/2026-10-06-harnessed-multi-runner-support": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "docs/prd/2026-10-06-harnessed-multi-runner-support/index.html",
+      "title": "Plan: Ember, QUnit/BDD, Gherkin, Cypress, and the other e2e runners",
+      "tracker": null
+    },
+    "prd/2026-10-14-harnessed-github-pages-homepage": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "docs/prd/2026-10-14-harnessed-github-pages-homepage/index.html",
+      "title": "GitHub Pages homepage",
+      "tracker": null
+    },
+    "prd/2026-10-28-harnessed-missing-libraries": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "docs/prd/2026-10-28-harnessed-missing-libraries/index.html",
+      "title": "Plan: Vue, Svelte, Angular, Solid, Bun test, node:test, and Nightwatch",
+      "tracker": null
+    },
+    "prd/2026-10-30-harnessed-api-mocking": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "docs/prd/2026-10-30-harnessed-api-mocking/index.html",
+      "title": "Plan: API mocking, per runner and cross-platform",
+      "tracker": null
+    },
+    "prd/2026-10-30-harnessed-guide": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "docs/prd/2026-10-30-harnessed-guide/index.html",
+      "title": "Plan: the harnessed guide",
+      "tracker": null
+    },
+    "prd/2026-11-22-harnessed-method-should": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "docs/prd/2026-11-22-harnessed-method-should/index.html",
+      "title": "Plan: should on the harness member",
+      "tracker": null
+    },
+    "prd/2026-11-22-harnessed-should-assertions": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "docs/prd/2026-11-22-harnessed-should-assertions/index.html",
+      "title": "Plan: should-style assertions (@harnessed-ts/should)",
+      "tracker": null
+    }
+  },
+  "tracker": null,
+  "version": 1
+}
