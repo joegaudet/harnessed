@@ -30,13 +30,13 @@ function title(name: string): string {
 
 <template>
   <header class="guide-header">
-    <a class="guide-brand" href="https://joegaudet.com/harnessed/">
+    <a class="guide-brand" href="https://ember-workbench.dev/harnessed/">
       <img src={{LOGO}} alt="" width="26" height="26" />
       <strong>harnessed</strong>
       <span class="guide-tag">Guide</span>
     </a>
     <nav aria-label="Site">
-      <a href="https://joegaudet.com/harnessed/">Home</a>
+      <a href="https://ember-workbench.dev/harnessed/">Home</a>
       <a href="https://github.com/joegaudet/harnessed">GitHub</a>
     </nav>
   </header>

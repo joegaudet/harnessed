@@ -126,12 +126,12 @@ in-process driver and add it to `test-apps/playwright-frameworks`.
 
 ## The website
 
-[joegaudet.com/harnessed](https://joegaudet.com/harnessed/) is built from
+[ember-workbench.dev/harnessed](https://ember-workbench.dev/harnessed/) is built from
 `docs/site/`: one hand-written `index.html` and `site.css` on Pico.css, no build
 step. `.github/workflows/pages.yml` deploys it on every push to `main` that
 touches `docs/site/` or `docs/media/`. It also deploys the skillsaw knowledge base
 (`docs/prd/` and `docs/index.html`, see CLAUDE.md, "Plans and decisions") to
-[joegaudet.com/harnessed/docs](https://joegaudet.com/harnessed/docs/index.html).
+[ember-workbench.dev/harnessed/docs](https://ember-workbench.dev/harnessed/docs/index.html).
 
 Nothing generates it from the code, so **a PR that changes anything the site
 shows updates the site in the same PR**:
