@@ -160,7 +160,7 @@ http://localhost:8765/docs/index.html. It writes the bundle that `pages.yml` pub
 each page and the Markdown map.
 
 ```bash
-npx @skillsaw/cli@0.5 publish tree --assets files --out /tmp/harnessed-site/docs
+npx @skillsaw/cli@0.6 publish tree --assets files --out /tmp/harnessed-site/docs
 ```
 
 ## Releasing

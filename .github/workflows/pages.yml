@@ -49,7 +49,7 @@ jobs:
           cp -R docs/site/. _site/
           cp docs/media/*.gif _site/media/
           # The knowledge base: the viewer, each page at its old address, the Markdown map.
-          npx -y @skillsaw/cli@0.5 publish tree --assets files --out _site/docs
+          npx -y @skillsaw/cli@0.6 publish tree --assets files --out _site/docs
           cp -R docs-app/dist _site/guide
           # Deep links into the guide land on Pages' 404; the app routes them.
           cp docs-app/dist/index.html _site/404.html
