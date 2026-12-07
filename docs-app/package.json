@@ -68,7 +68,6 @@
     "ember-source": "~7.3.0",
     "kolay": "5.4.0",
     "qunit": "^2.26.0",
-    "qunit-dom": "^3.6.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "shiki": "^3.20.0",
