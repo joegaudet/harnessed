@@ -317,7 +317,9 @@
               <path d="m2 17 10 5 10-5" />
             </svg>
             <h3>Framework-agnostic</h3>
-            <p>Harnesses query the DOM, not React, Ember, Vue, Solid, Svelte or Angular.</p>
+            <p>
+              Harnesses query the DOM. They work with React, Ember, Vue, Solid, Svelte and Angular.
+            </p>
           </article>
         </div>
       </section>
@@ -487,7 +489,7 @@ expect(await profile.error()).toBe('500')</code></pre>
 
       <section id="try">
         <p class="eyebrow">Playground</p>
-        <h2>Try it live</h2>
+        <h2>The live example</h2>
         <p>
           The live example runs a harness and its Vitest spec in jsdom, in your browser, on
           StackBlitz. Edit the test or the form. The test then runs again. Browser runners need a
@@ -554,7 +556,7 @@ expect(await profile.error()).toBe('500')</code></pre>
                 <th scope="row"><a href="#setup-node-test">node:test</a></th>
                 <td><code>dom</code></td>
                 <td>jsdom</td>
-                <td>In the page (not in CI)</td>
+                <td>In the page. CI does not test it.</td>
                 <td>
                   <img
                     src="https://github.com/joegaudet/harnessed/actions/workflows/conformance-node-test.yml/badge.svg?branch=main"
@@ -566,7 +568,7 @@ expect(await profile.error()).toBe('500')</code></pre>
                 <th scope="row"><a href="#setup-bun-test">Bun test</a></th>
                 <td><code>dom</code></td>
                 <td>happy-dom</td>
-                <td>In the page (not in CI)</td>
+                <td>In the page. CI does not test it.</td>
                 <td>
                   <img
                     src="https://github.com/joegaudet/harnessed/actions/workflows/conformance-bun-test.yml/badge.svg?branch=main"
@@ -741,7 +743,7 @@ expect(await profile.error()).toBe('500')</code></pre>
                 </th>
                 <td><code>gherkin</code></td>
                 <td>Real browser</td>
-                <td><code>world.mocks</code> (not Nightwatch)</td>
+                <td><code>world.mocks</code>, except Nightwatch</td>
                 <td>
                   <img
                     src="https://github.com/joegaudet/harnessed/actions/workflows/conformance-gherkin-playwright-bdd.yml/badge.svg?branch=main"
@@ -1100,7 +1102,8 @@ await story.harness(LoginFormHarness).signInAs('ada@example.com', 'hunter2')</co
             <p>
               <code>@harnessed-ts/gherkin</code> adds a page registry, a <code>{page}</code>
               parameter type and a world. It works with playwright-bdd, cucumber-js, Cypress
-              cucumber, ember-cli-yadda and Nightwatch. Steps call harness methods, not selectors.
+              cucumber, ember-cli-yadda and Nightwatch. Steps call harness methods and use no
+              selectors.
             </p>
             <div class="grid">
               <pre><code class="language-gherkin">Feature: Checkout
@@ -1131,8 +1134,8 @@ Then('the total is {string}', async ({ world }, total) =&gt; {
               </li>
               <li>
                 <strong><code>@harnessed-ts/eslint-plugin</code></strong
-                >: keeps selectors and runner-specific mocks out of tests. It also makes harness
-                methods name behaviours, not the terms of a runner or the DOM.
+                >: keeps selectors and runner-specific mocks out of tests. It also makes the name of
+                a harness method tell a behaviour, with no terms of a runner or the DOM.
               </li>
               <li>
                 <strong><code>@harnessed-ts/chai</code></strong> and
