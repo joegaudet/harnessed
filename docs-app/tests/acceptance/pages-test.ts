@@ -78,4 +78,14 @@ module('Acceptance | guide pages', function (hooks) {
     await guide.loaded()
     await guide.sectionLink('Required setup').should.equal('#required-setup')
   })
+
+  test('each code block has a button that copies it', async function (assert) {
+    await visit('/getting-started/installation.md')
+    const guide = guidePage()
+    await guide.loaded()
+    // A <pre> has no role, so only its tag finds each code block.
+    const blocks = document.querySelectorAll('.guide-prose pre').length
+    assert.ok(blocks > 0, 'the page has code blocks')
+    await guide.copyButtonCount().should.equal(blocks)
+  })
 })
