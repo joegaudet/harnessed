@@ -2,7 +2,7 @@ packages:
   - 'packages/*'
   # Private apps that run the conformance catalog under one driver and runner each.
   - 'test-apps/*'
-  # The guide at joegaudet.com/harnessed/guide/ (Kolay).
+  # The guide at ember-workbench.dev/harnessed/guide/ (Kolay).
   - 'docs-app'
 
 # core must not silently resolve a driver it does not declare
