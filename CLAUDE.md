@@ -11,6 +11,8 @@ status, packages, or an API used in one of its snippets), update `docs/site/` in
 the same PR. The checklist is **The website** in CONTRIBUTING.md; follow it, and
 tick the Website box in the PR template.
 
+Before a change to the site, the guide or a demo, read https://ember-workbench.dev/BRAND.md.
+
 ## Plans and decisions
 
 The feature plans are skillsaw pages: one HTML file for each plan in `docs/prd/`, and the HTML

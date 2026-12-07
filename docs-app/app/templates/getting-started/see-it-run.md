@@ -5,26 +5,26 @@ runs under five environments. It uses the harnesses and pages of the conformance
 recording drives the same harness classes with the same `demo()` function. Each recording shows this
 function beside the footage and highlights the step that runs.
 
-**React Testing Library · React** — `@harnessed-ts/dom` under Vitest. jsdom has no screen. So this
+**React Testing Library · React**: `@harnessed-ts/dom` under Vitest. jsdom has no screen. So this
 recording replays the DOM that jsdom rendered: a snapshot at each change, drawn again in a browser.
 
 ![The demo under React Testing Library in jsdom: a replay of the rendered DOM beside demo.ts](https://raw.githubusercontent.com/joegaudet/harnessed/main/docs/media/rtl.gif)
 
-**Playwright · React** — `@harnessed-ts/playwright`, recorded with Playwright's
+**Playwright · React**: `@harnessed-ts/playwright`, recorded with Playwright's
 `recordVideo`.
 
 ![The demo under Playwright against the React fixture, beside demo.ts](https://raw.githubusercontent.com/joegaudet/harnessed/main/docs/media/playwright-react.gif)
 
-**Playwright · Ember** — the same run against the Glimmer copy of the fixture.
+**Playwright · Ember**: the same run against the Glimmer copy of the fixture.
 
 ![The demo under Playwright against the Ember app, beside demo.ts](https://raw.githubusercontent.com/joegaudet/harnessed/main/docs/media/playwright-ember.gif)
 
-**Cypress · React** — `@harnessed-ts/cypress` inside `cy.harnessEnv`, from
+**Cypress · React**: `@harnessed-ts/cypress` inside `cy.harnessEnv`, from
 Cypress's own video. The command log lists each harness action.
 
 ![The demo under Cypress against the React fixture, beside demo.ts](https://raw.githubusercontent.com/joegaudet/harnessed/main/docs/media/cypress-react.gif)
 
-**Cypress · Ember** — the same run against the Glimmer copy of the fixture.
+**Cypress · Ember**: the same run against the Glimmer copy of the fixture.
 
 ![The demo under Cypress against the Ember app, beside demo.ts](https://raw.githubusercontent.com/joegaudet/harnessed/main/docs/media/cypress-ember.gif)
 

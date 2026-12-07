@@ -58,7 +58,7 @@ it('signs in', () => {
 - **`selectOption` under `realEvents`** still goes through user-event, because
   CDP input cannot operate a native `<select>` popup.
 - **`press` under `realEvents`** takes single characters and the named keys (for example Enter, Tab
-  and the arrows), not chords.
+  and the arrows). It does not take chords.
 - **`isVisible()`** uses the shared layout rule, as under Playwright: a non-empty box that
   `visibility` does not hide. The rule judges a `display: contents` node by what it contains.
   Content inside a hidden frame counts as hidden. An `opacity: 0` node counts as visible.

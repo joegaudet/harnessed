@@ -32,7 +32,7 @@ function title(name: string): string {
 <template>
   <header class="guide-header">
     <a class="guide-brand" href="https://ember-workbench.dev/harnessed/">
-      <img src={{LOGO}} alt="" width="26" height="26" />
+      <img src={{LOGO}} alt="" width="28" height="28" />
       <strong>harnessed</strong>
       <span class="guide-tag">Guide</span>
     </a>

@@ -1,6 +1,6 @@
 # Queries
 
-A query is a descriptor (a scope chain plus a selector), not a resolved node. The query looks up
+A query is a descriptor (a scope chain plus a selector). It does not hold a resolved node. The query looks up
 nothing until you call a method. So you can declare a field before its component has rendered.
 
 | Group        | Members                                                                                             |

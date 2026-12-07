@@ -32,4 +32,9 @@ export class GuidePageHarness extends ComponentHarness {
   async sectionLinkCount(): Promise<number> {
     return this.elementBy(role('link', { name: /^Link to “/ })).count()
   }
+
+  /** The number of buttons that copy a code block. */
+  async copyButtonCount(): Promise<number> {
+    return this.elementBy(role('button', { name: 'Copy code' })).count()
+  }
 }
