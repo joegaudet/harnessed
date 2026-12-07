@@ -8,7 +8,7 @@ await expect(banner).toBeAbsent()
 await expect(price).toReadAs(/^\$/)
 ```
 
-They take a target or a harness. The matcher is `toReadAs`, not `toHaveText`, because Playwright
+They take a target or a harness. The matcher is `toReadAs`. The name is not `toHaveText`, because Playwright
 already ships a `toHaveText` for Locators.
 
 Two other assertion styles have the same three checks, with the same failure messages. A runner is

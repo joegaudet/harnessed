@@ -33,7 +33,7 @@ await checkout.placeOrder()
 await expect(api.lastCall('POST /api/orders')?.body).toEqual({ sku: 'A1' })
 ```
 
-## Set up before the page loads, and await every install
+## Install the mock before the page loads, and await every install
 
 `goto()` waits until each mock on its env intercepts requests. So the mock catches a request that
 the page sends as it loads. The newest matching handler answers. `.once()` and `.times(n)` fall
@@ -82,12 +82,12 @@ cookies }`:
 | Kind       | Builders                                                                                                                                                                                                                                  |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bodies     | `json`, `text`, `html`, `xml`, `bytes`, `file(path)`, `formData`, `urlencoded`                                                                                                                                                            |
-| Streams    | `sse(events, { interval })`, `ndjson(items)`, `chunked(parts)` — piece by piece where the runner can stream                                                                                                                               |
+| Streams    | `sse(events, { interval })`, `ndjson(items)`, `chunked(parts)`: piece by piece where the runner can stream                                                                                                                                |
 | Status     | `status(n, body)`, `ok`, `created`, `accepted`, `noContent`, `redirect`, `notModified`, `badRequest`, `unauthorized`, `forbidden`, `notFound`, `conflict`, `unprocessable`, `tooManyRequests`, `serverError`, `badGateway`, `unavailable` |
 | Problems   | `problem({ status, title, detail })` (RFC 9457), `validationProblem({ field: messages })`                                                                                                                                                 |
 | API styles | `jsonApi.resource`, `jsonApi.collection`, `jsonApi.errors` (Ember Data's format); `gqlData`, `gqlErrors`                                                                                                                                  |
 | Network    | `networkError()`, `abort()`, `hang()` (until the mock is reset), `passthrough()`, `.delay(ms)`, a `latency` option, `api.offline()`                                                                                                       |
-| Test data  | `defineFactory<User>({ id: seq(String), role: oneOf('member', 'admin') })` with `.build()`, `.buildList(n)`, traits — deterministic, no faker                                                                                             |
+| Test data  | `defineFactory<User>({ id: seq(String), role: oneOf('member', 'admin') })` with `.build()`, `.buildList(n)`, traits: deterministic, no faker                                                                                              |
 
 ## Unanswered requests fail the test
 

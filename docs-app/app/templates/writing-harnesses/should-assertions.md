@@ -38,7 +38,7 @@ or with `self`: `price.self.should.readAs(/^\$/)`.
 Then come words that read well and change nothing (`to`, `be`, `been`, `is`, `that`, `which`, `and`,
 `has`, `have`, `with`, `at`, `of`, `same`, `does`, `but`, `still`, `also`). The chain can also have
 the flags `not` and `deep`. It ends with a **terminal call**. Unlike Chai, a terminal is always a
-call: `be.null()`, not `be.null`. It returns a promise.
+call. Write `be.null()`. Do not write `be.null`. The call returns a promise.
 
 **Await every assertion.** A read of the page goes through a driver. So if you do not await an
 assertion, it cannot fail the test. `@typescript-eslint/no-floating-promises` catches a missing
@@ -93,7 +93,7 @@ vocabulary, as calls: `ok()`, `exist()`, `empty()`, `a(type)` / `an(type)`
 `string(part)`, `least(n)` / `gte`, `most(n)` / `lte`, `within(low, high)`,
 `closeTo(n, delta)` / `approximately`, `satisfy(fn)`, `NaN()`, `finite()`,
 `frozen()`, `sealed()`, `extensible()`, and `rejected()` / `rejectedWith(x)`
-for a method that rejects. Import one register or the other, not both.
+for a method that rejects. Import one register or the other. Do not import both.
 
 ## Failures
 

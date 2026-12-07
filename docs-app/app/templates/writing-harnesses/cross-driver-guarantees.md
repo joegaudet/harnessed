@@ -61,8 +61,8 @@ Where the drivers cannot match, this page documents the difference and does not 
 - **`isVisible()`** is a layout check under every driver except the dom driver. The check needs a
   non-empty box that `visibility` does not hide, inside frames that are also visible. jsdom computes
   no layout, so under the dom driver it is a computed-style check. There, a node with no box reads
-  as visible. For the same answer from jsdom and a browser, assert on absence or on state, not on
-  visibility.
+  as visible. For the same answer from jsdom and a browser, assert on absence or on state.
+  Do not assert on visibility.
 - **`boundingBox()`** under the dom driver is jsdom's `getBoundingClientRect()`. jsdom computes no
   layout, so every box is all zeros. Assert sizes under a browser driver. Under ember-qunit, the app
   renders inside `#ember-testing`. ember-qunit draws it at half size inside a transformed container,

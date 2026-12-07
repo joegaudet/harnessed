@@ -32,8 +32,8 @@ WebElement and the Actions API. Differences from the other drivers:
 
 - **Frames**: the driver enters a frame with `switchTo().frame()` and leaves it afterwards. So
   cross-origin frames work.
-- **`isVisible()`** is the shared layout check in the page (Playwright's rule), not selenium's
-  `isDisplayed()`. An `opacity: 0` node is visible.
+- **`isVisible()`** is the shared layout check in the page (Playwright's rule). It does not use
+  selenium's `isDisplayed()`. An `opacity: 0` node is visible.
 - **`currentUrl`** is the top-level URL as of the driver's last round-trip. After an in-app
   navigation, `await page.assertPathname(...)` before you read it.
 - **`goto()`** resolves a relative path against `launch_url`. Without one, the driver refuses the

@@ -101,7 +101,7 @@ When('I open the {page} page', async function (this: AppWorld, name: 'checkout')
 npm i -D @harnessed-ts/gherkin @harnessed-ts/cypress @badeball/cypress-cucumber-preprocessor
 ```
 
-Set up the preprocessor as its docs describe. Then import `@harnessed-ts/cypress/support` in the
+Configure the preprocessor as its docs describe. Then import `@harnessed-ts/cypress/support` in the
 support file. `cypressWorld()` resets the world before each scenario. Steps read the world through
 `world()`. Steps are Cypress commands, so they run harnesses inside the bridge:
 

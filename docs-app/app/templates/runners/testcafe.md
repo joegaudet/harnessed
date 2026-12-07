@@ -61,7 +61,7 @@ entry. Documented differences:
   readonly control.
 - **`press()`** takes Playwright's key names and chords. TestCafe has no function or numpad keys, so
   `press('F5')` throws before the driver sends a key. `ControlOrMeta` follows the browser's
-  `navigator.platform`, not the test runner's.
+  `navigator.platform`. The platform of the test runner has no effect.
 - **`isVisible()`** uses the shared layout rule: a non-empty box that `visibility` does not hide.
   Content inside a hidden frame counts as hidden.
 
