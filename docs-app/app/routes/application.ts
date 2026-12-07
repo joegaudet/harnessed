@@ -16,7 +16,10 @@ export default class ApplicationRoute extends Route {
         [
           rehypeShikiFromHighlighter,
           shiki,
-          { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: 'light-dark()' },
+          {
+            themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
+            defaultColor: 'light-dark()',
+          },
         ],
       ],
     })
