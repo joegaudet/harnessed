@@ -3,6 +3,7 @@
     "selectors",
     "queries",
     "component-harnesses",
+    "rendering",
     "page-harnesses",
     "matchers",
     "should-assertions",

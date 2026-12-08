@@ -11,6 +11,9 @@ import { render } from 'vitest-browser-react'
 
 await render(<LoginForm />)
 const form = new LoginFormHarness(vitestBrowser())
+
+// or, with useVitestBrowserRender(render) once in the setup file:
+const rendered = await LoginFormHarness.render(<LoginForm />)
 ```
 
 Queries start at `document.body` by default, which is where portals land. Pass

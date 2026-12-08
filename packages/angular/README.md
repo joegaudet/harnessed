@@ -12,6 +12,9 @@ import { render } from '@testing-library/angular/zoneless'
 // a component test, through TestBed or @testing-library/angular
 const { fixture } = await render(LoginForm)
 const form = new LoginFormHarness(angular({ fixture }))
+
+// or, with useAngularRender(render) once in the test setup:
+const rendered = await LoginFormHarness.render(LoginForm)
 await form.signInAs('ada@example.com', 'hunter2')
 
 // with the router provided, a page's goto() drives it

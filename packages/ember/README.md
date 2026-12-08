@@ -17,6 +17,19 @@ const checkout = new CheckoutPage(ember())
 await checkout.goto({ token })
 ```
 
+To render and get the harness in one call, register the renderer once in
+`tests/test-helper.ts`. Pass the app's own `render`:
+
+```ts
+import { render } from '@ember/test-helpers'
+import { useEmberRender } from '@harnessed-ts/ember'
+
+useEmberRender(render)
+
+// a rendering test
+const form = await LoginFormHarness.render(<template><LoginForm /></template>)
+```
+
 Works under ember-qunit, ember-exam, and Vitest browser mode (with
 `ember-vitest`), on classic and Embroider + Vite builds, Ember 5.12 and later.
 Harness files need `@harnessed-ts/core/babel` in the app's Babel config — Ember's
