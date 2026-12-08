@@ -1,5 +1,11 @@
 # @harnessed-ts/eslint-plugin
 
+## 0.13.0
+
+### Patch Changes
+
+- @harnessed-ts/config@0.13.0
+
 ## 0.12.0
 
 ### Patch Changes

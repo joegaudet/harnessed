@@ -1,5 +1,11 @@
 # @harnessed-ts/route
 
+## 0.13.0
+
+### Patch Changes
+
+- @harnessed-ts/page@0.13.0
+
 ## 0.12.0
 
 ### Patch Changes

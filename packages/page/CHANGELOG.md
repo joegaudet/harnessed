@@ -1,5 +1,12 @@
 # @harnessed-ts/page
 
+## 0.13.0
+
+### Patch Changes
+
+- Updated dependencies [1f30c82]
+  - @harnessed-ts/core@0.13.0
+
 ## 0.12.0
 
 ### Patch Changes
