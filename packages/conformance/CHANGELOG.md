@@ -1,5 +1,14 @@
 # @harnessed-ts/conformance
 
+## 0.13.1
+
+### Patch Changes
+
+- @harnessed-ts/core@0.13.1
+  - @harnessed-ts/mock@0.13.1
+  - @harnessed-ts/page@0.13.1
+  - @harnessed-ts/should@0.13.1
+
 ## 0.13.0
 
 ### Patch Changes
