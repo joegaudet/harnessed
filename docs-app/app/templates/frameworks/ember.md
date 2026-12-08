@@ -14,11 +14,17 @@ Library driver. Every interaction returns once the app has settled.
 
 ```ts
 // tests/test-helper.ts
+import { render } from '@ember/test-helpers'
+import { useEmberRender } from '@harnessed-ts/ember'
 import { install } from '@harnessed-ts/qunit'
 import '@harnessed-ts/should/register'
 install(QUnit)
+useEmberRender(render) // for LoginFormHarness.render(<template>…</template>)
 
-// a rendering test
+// a rendering test, in one call
+const form = await LoginFormHarness.render(<template><LoginForm /></template>)
+
+// the same rendering test, in two steps
 await render(<template><LoginForm /></template>)
 const form = new LoginFormHarness(ember())
 await form.signInAs('ada@example.com', 'hunter2')

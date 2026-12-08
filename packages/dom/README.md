@@ -11,6 +11,17 @@ render(<LoginForm />)
 const form = new LoginFormHarness(dom({ user: userEvent.setup() }))
 ```
 
+Or render and get the harness in one call. Register the renderer once, in the
+setup file, with your framework's Testing Library `render`:
+
+```ts
+import { useTestingLibrary } from "@harnessed-ts/dom"
+import { render } from "@testing-library/react" // or /vue, /svelte, /solid
+
+useTestingLibrary(render)
+const form = await LoginFormHarness.render(<LoginForm />)
+```
+
 Under `bun test`, preload `@harnessed-ts/dom/matchers/bun` instead of
 `/matchers`, which imports Vitest. The driver runs on jsdom and on happy-dom.
 

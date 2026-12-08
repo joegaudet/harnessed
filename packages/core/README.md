@@ -1,7 +1,7 @@
 # @harnessed-ts/core
 
 The driver-free core: `Query`, `Selector`, `ComponentHarness`, the decorators, the
-driver registry, `configure()`, the matcher implementations, and the Vite and
+driver and renderer registries, `Harness.render()`, `configure()`, the matcher implementations, and the Vite and
 Babel plugins and Node and Bun loaders that lower standard decorators.
 
 Depends on no driver. Install a driver alongside it —
@@ -33,6 +33,12 @@ node --test --import @harnessed-ts/core/register
 # bunfig.toml — bun test, whatever experimentalDecorators the tsconfig sets
 [test]
 preload = ["@harnessed-ts/core/bun"]
+```
+
+```ts
+// render and bind a harness in one call, once a runtime's renderer is registered
+// (useEmberRender, useTestingLibrary, useVitestBrowserRender, useAngularRender)
+const form = await LoginFormHarness.render(<template><LoginForm /></template>)
 ```
 
 Full guide, the cross-driver guarantees, and the API: the

@@ -375,6 +375,17 @@ await form.signInAs('ada@example.com', 'hunter2')
 await form.error.should.be.null()</code></pre>
           </article>
         </div>
+        <p>
+          Under a runner that renders, one call renders the component and returns its harness. The
+          call waits for the host. Register the runner's renderer once, in the test setup.
+        </p>
+        <pre><code class="language-typescript">const form = await LoginFormHarness.render(&lt;template&gt;&lt;LoginForm /&gt;&lt;/template&gt;) // Ember
+const form = await LoginFormHarness.render(&lt;LoginForm /&gt;) // React, Testing Library or Vitest browser
+const form = await LoginFormHarness.render(LoginForm) // Angular</code></pre>
+        <p>
+          <a href="guide/writing-harnesses/rendering.md">Render a harness</a>
+          in the guide lists the setup for each runner.
+        </p>
       </section>
 
       <section id="mocking">
@@ -779,12 +790,12 @@ expect(await profile.error()).toBe('500')</code></pre>
         <details id="setup-dom">
           <summary>Testing Library (jsdom)</summary>
           <pre><code class="language-bash">npm i -D @harnessed-ts/core @harnessed-ts/dom @testing-library/dom @testing-library/user-event</code></pre>
-          <pre><code class="language-tsx">import { dom } from '@harnessed-ts/dom'
+          <pre><code class="language-tsx">import { useTestingLibrary } from '@harnessed-ts/dom'
 import '@harnessed-ts/dom/matchers' // toBeAbsent, toBeSelected, toReadAs
-import userEvent from '@testing-library/user-event'
+import { render } from '@testing-library/react'
 
-const { baseElement } = render(&lt;LoginForm /&gt;)
-const form = new LoginFormHarness(dom({ user: userEvent.setup(), container: baseElement }))
+useTestingLibrary(render) // once, in the setup file
+const form = await LoginFormHarness.render(&lt;LoginForm /&gt;)
 await form.signInAs('ada@example.com', 'hunter2')
 expect(await form.error()).toBeNull()</code></pre>
           <p>Mocking the API:</p>
@@ -850,12 +861,14 @@ await mock(pw(page)).use(UsersApi)</code></pre>
           <pre><code class="language-bash">npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit
 npm i -D @testing-library/dom</code></pre>
           <pre><code class="language-typescript">// tests/test-helper.ts
+import { render } from '@ember/test-helpers'
+import { useEmberRender } from '@harnessed-ts/ember'
 import { install } from '@harnessed-ts/qunit'
 install(QUnit)
+useEmberRender(render)
 
-// a rendering test
-await render(&lt;template&gt;&lt;LoginForm /&gt;&lt;/template&gt;)
-const form = new LoginFormHarness(ember())
+// a rendering test: render, then get the harness, in one call
+const form = await LoginFormHarness.render(&lt;template&gt;&lt;LoginForm /&gt;&lt;/template&gt;)
 await form.signInAs('ada@example.com', 'hunter2')
 await assert.harness(form.error).isAbsent()
 
@@ -875,10 +888,13 @@ await mock(ember()).use(UsersApi)</code></pre>
 const HARNESS_FILES = /\.(harness|page)\.ts$/
 plugins: [harnessedDecorators({ include: HARNESS_FILES }), angular({ transformFilter: (_c, id) =&gt; !HARNESS_FILES.test(id) })]
 
+// the test setup
+import { useAngularRender } from '@harnessed-ts/angular'
+import { render } from '@testing-library/angular/zoneless'
+useAngularRender(render)
+
 // a test: every action settles at fixture.whenStable()
-import { angular } from '@harnessed-ts/angular'
-const { fixture } = await render(LoginForm)
-const form = new LoginFormHarness(angular({ fixture }))
+const form = await LoginFormHarness.render(LoginForm)
 await form.signInAs('ada@example.com', 'hunter2')</code></pre>
         </details>
 
@@ -936,12 +952,12 @@ await mock(wdio(browser)).use(UsersApi)</code></pre>
           <summary>Vitest browser mode</summary>
           <pre><code class="language-bash">npm i -D @harnessed-ts/core @harnessed-ts/vitest-browser @testing-library/dom
 npm i -D @vitest/browser-playwright vitest-browser-react</code></pre>
-          <pre><code class="language-tsx">import { vitestBrowser } from '@harnessed-ts/vitest-browser'
+          <pre><code class="language-tsx">import { useVitestBrowserRender } from '@harnessed-ts/vitest-browser'
 import '@harnessed-ts/vitest-browser/matchers'
 import { render } from 'vitest-browser-react'
 
-await render(&lt;LoginForm /&gt;)
-const form = new LoginFormHarness(vitestBrowser())
+useVitestBrowserRender(render) // once, in the setup file
+const form = await LoginFormHarness.render(&lt;LoginForm /&gt;)
 await form.signInAs('ada@example.com', 'hunter2')
 expect(await form.error()).toBeNull()</code></pre>
           <p>Mocking the API:</p>
