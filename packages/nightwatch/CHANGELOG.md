@@ -1,5 +1,12 @@
 # @harnessed-ts/nightwatch
 
+## 0.13.1
+
+### Patch Changes
+
+- @harnessed-ts/core@0.13.1
+  - @harnessed-ts/resolve@0.13.1
+
 ## 0.13.0
 
 ### Patch Changes
