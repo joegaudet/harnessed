@@ -1,5 +1,15 @@
 # @harnessed-ts/conformance
 
+## 0.12.0
+
+### Patch Changes
+
+- 408a549: The conformance case "should: without retryAssertions, an assertion checks once" uses the login view, where the late nodes never come. Before, a slow driver (Nightwatch on Firefox) could read the late nodes, and the case failed now and then.
+- @harnessed-ts/core@0.12.0
+  - @harnessed-ts/mock@0.12.0
+  - @harnessed-ts/page@0.12.0
+  - @harnessed-ts/should@0.12.0
+
 ## 0.11.0
 
 ### Patch Changes
