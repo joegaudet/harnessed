@@ -117,6 +117,12 @@ importers:
       '@harnessed-ts/dom':
         specifier: workspace:*
         version: link:../packages/dom
+      '@harnessed-ts/qunit':
+        specifier: workspace:*
+        version: link:../packages/qunit
+      '@harnessed-ts/should':
+        specifier: workspace:*
+        version: link:../packages/should
       '@rollup/plugin-babel':
         specifier: ^7.1.0
         version: 7.1.0(@babel/core@7.29.7(supports-color@11.0.0))(@types/babel__core@7.20.5)(rollup@4.63.1)(supports-color@11.0.0)
@@ -186,9 +192,6 @@ importers:
       qunit:
         specifier: ^2.26.0
         version: 2.26.0
-      qunit-dom:
-        specifier: ^3.6.0
-        version: 3.6.0
       react:
         specifier: ^19.3.0
         version: 19.3.1
@@ -12796,9 +12799,6 @@ packages:
 
   quick-temp@0.1.9:
     resolution: {integrity: sha512-yI0h7tIhKVObn03kD+Ln9JFi4OljD28lfaOsTdfpTR0xzrhGOod+q66CjGafUqYX2juUfT9oHIGrTBBo22mkRA==}
-
-  qunit-dom@3.6.0:
-    resolution: {integrity: sha512-p14dH8Hk+yUhngenPMpzS434z92RsT05CwOVpAin07kwyCMvuhxDdBouJ9j/jim2nNyDSgVPrDzijCsLZ25zRw==}
 
   qunit-theme-ember@1.0.0:
     resolution: {integrity: sha512-vdMVVo6ecdCkWttMTKeyq1ZTLGHcA6zdze2zhguNuc3ritlJMhOXY5RDseqazOwqZVfCg3rtlmL3fMUyIzUyFQ==}
@@ -27619,10 +27619,6 @@ snapshots:
       mktemp: 2.0.4
       rimraf: 5.0.10
       underscore.string: 3.3.6
-
-  qunit-dom@3.6.0:
-    dependencies:
-      dom-element-descriptors: 0.5.1
 
   qunit-theme-ember@1.0.0: {}
 
