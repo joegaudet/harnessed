@@ -1,5 +1,6 @@
 import { PageNav } from 'kolay/components'
 import WorkbenchFooter from '../components/workbench-footer.gts'
+import GuidePalette from '../guide-palette.gts'
 
 const LOGO = `${import.meta.env.BASE_URL}logo.svg`
 
@@ -36,6 +37,7 @@ function title(name: string): string {
       <span class="guide-tag">Guide</span>
     </a>
     <nav aria-label="Site">
+      <GuidePalette />
       <a href="https://ember-workbench.dev/harnessed/">Home</a>
       <a href="https://github.com/joegaudet/harnessed">GitHub</a>
     </nav>
