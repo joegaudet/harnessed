@@ -15,8 +15,8 @@ export interface RenderResult<E extends EnvConfig = EnvConfig> {
 
 /**
  * Puts a target on screen and returns the env that drives it. One per runtime:
- * `@harnessed-ts/ember` registers one for `<template>`, `@harnessed-ts/dom` wraps a
- * Testing Library `render`, and so on.
+ * `useEmberRender()` from `@harnessed-ts/ember` wraps the app's `<template>` render,
+ * `useTestingLibrary()` from `@harnessed-ts/dom` wraps a Testing Library `render`, and so on.
  *
  * Core knows nothing about any renderer. A page-driving runner (Playwright,
  * Puppeteer, WebdriverIO, TestCafe) registers none: its tests reach a page with
@@ -73,9 +73,10 @@ export interface RenderOptions<Options = unknown> {
 }
 
 const NO_RENDERER =
-  'Register one in the test setup: `@harnessed-ts/ember` registers one when imported; ' +
-  'for Testing Library, Vitest browser mode or Angular, call `registerRenderer()` with the ' +
-  'adapter from that driver package. A page-driving runner (Playwright, Puppeteer, WebdriverIO, ' +
+  "Register one in the test setup, with the runtime's own `render`: " +
+  '`useEmberRender(render)` from `@harnessed-ts/ember`, `useTestingLibrary(render)` from ' +
+  '`@harnessed-ts/dom`, `useVitestBrowserRender(render)` from `@harnessed-ts/vitest-browser` ' +
+  'or `useAngularRender(render)` from `@harnessed-ts/angular`. A page-driving runner (Playwright, Puppeteer, WebdriverIO, ' +
   'TestCafe) cannot render: construct the page harness and call `goto()`.'
 
 /** The renderer a call uses, or a readable refusal. */

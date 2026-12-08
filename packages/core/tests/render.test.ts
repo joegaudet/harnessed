@@ -65,7 +65,10 @@ describe('ComponentHarness.render', () => {
   })
 
   it('refuses with setup advice when no renderer is registered', async () => {
-    await expect(Form.render({})).rejects.toThrow(/found no renderer.*goto\(\)/s)
+    const refusal = Form.render({})
+    await expect(refusal).rejects.toThrow(/found no renderer.*goto\(\)/s)
+    await expect(refusal).rejects.toThrow(/useEmberRender\(render\).*useTestingLibrary\(render\)/s)
+    await expect(refusal).rejects.not.toThrow(/when imported/)
   })
 
   it('asks for a name when more than one renderer is registered', async () => {
