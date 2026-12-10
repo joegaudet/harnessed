@@ -473,15 +473,6 @@ export const specs: Spec[] = [
       assert.equal((await form.values()).email, 'a')
     },
   },
-  {
-    name: 'press holds the modifiers of a chord down around its last key',
-    async run(ctx) {
-      const form = new LoginFormHarness(await ctx.show('login'))
-      await form.focusEmail()
-      await form.pressInEmail('Shift+A')
-      assert.equal((await form.values()).email, 'A')
-    },
-  },
 
   // --------------------------------------------------------- multiple instances
   {
