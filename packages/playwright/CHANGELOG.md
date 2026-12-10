@@ -1,5 +1,13 @@
 # @harnessed-ts/playwright
 
+## 0.13.2
+
+### Patch Changes
+
+- @harnessed-ts/core@0.13.2
+  - @harnessed-ts/gherkin@0.13.2
+  - @harnessed-ts/mock@0.13.2
+
 ## 0.13.1
 
 ### Patch Changes
