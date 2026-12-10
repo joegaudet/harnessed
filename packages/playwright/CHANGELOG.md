@@ -1,5 +1,15 @@
 # @harnessed-ts/playwright
 
+## 0.13.3
+
+### Patch Changes
+
+- 2bddb93: Publish through OIDC trusted publishing only, with the Ember Workbench release kit. Each version from this release on has npm provenance.
+- Updated dependencies [2bddb93]
+  - @harnessed-ts/core@0.13.3
+  - @harnessed-ts/gherkin@0.13.3
+  - @harnessed-ts/mock@0.13.3
+
 ## 0.13.2
 
 ### Patch Changes
