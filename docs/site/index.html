@@ -281,7 +281,14 @@
     <main class="container">
       <section id="features">
         <p class="eyebrow">Why harnessed</p>
-        <h2>One API for each level of test</h2>
+        <h2>
+          One API for each level of test<a
+            class="section-link"
+            href="#features"
+            aria-label="Link to “One API for each level of test”"
+            >#</a
+          >
+        </h2>
         <div class="features">
           <article>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -329,7 +336,14 @@
 
       <section id="harness">
         <p class="eyebrow">Concepts</p>
-        <h2>What a harness is</h2>
+        <h2>
+          What a harness is<a
+            class="section-link"
+            href="#harness"
+            aria-label="Link to “What a harness is”"
+            >#</a
+          >
+        </h2>
         <p>
           A harness is a class that drives a component the way a person does. The name of each
           method says what the component <em>does</em>. Tests state intent. The harness owns the DOM
@@ -390,7 +404,14 @@ const form = await LoginFormHarness.render(LoginForm) // Angular</code></pre>
 
       <section id="mocking">
         <p class="eyebrow">Mocking</p>
-        <h2>One API mock for each runner</h2>
+        <h2>
+          One API mock for each runner<a
+            class="section-link"
+            href="#mocking"
+            aria-label="Link to “One API mock for each runner”"
+            >#</a
+          >
+        </h2>
         <p>
           <code>@harnessed-ts/mock</code> describes the backend that a test needs. Each driver
           intercepts requests in its own way. Playwright uses <code>page.route</code>, and Cypress
@@ -446,7 +467,14 @@ expect(await profile.error()).toBe('500')</code></pre>
 
       <section id="see-it-run">
         <p class="eyebrow">In action</p>
-        <h2>The same demo in five runners</h2>
+        <h2>
+          The same demo in five runners<a
+            class="section-link"
+            href="#see-it-run"
+            aria-label="Link to “The same demo in five runners”"
+            >#</a
+          >
+        </h2>
         <p>
           Each recording below runs the same <code>demo()</code> function and harness classes under
           a different runner. The app under test is a React app or its Ember port. CI runs this demo
@@ -503,7 +531,9 @@ expect(await profile.error()).toBe('500')</code></pre>
 
       <section id="try">
         <p class="eyebrow">Playground</p>
-        <h2>Try it live</h2>
+        <h2>
+          Try it live<a class="section-link" href="#try" aria-label="Link to “Try it live”">#</a>
+        </h2>
         <p>
           The live example runs a harness and its Vitest spec in jsdom, in your browser, on
           StackBlitz. Edit the test or the form. The test then runs again. Browser runners need a
@@ -524,7 +554,14 @@ expect(await profile.error()).toBe('500')</code></pre>
 
       <section id="runners">
         <p class="eyebrow">Compatibility</p>
-        <h2>Supported runners</h2>
+        <h2>
+          Supported runners<a
+            class="section-link"
+            href="#runners"
+            aria-label="Link to “Supported runners”"
+            >#</a
+          >
+        </h2>
         <p>
           Every package is <code>@harnessed-ts/&lt;name&gt;</code>. Each runner passes the same
           conformance catalog on every pull request.
@@ -1049,7 +1086,9 @@ export const Loaded = { parameters: { harnessed: { mocks: [UsersApi] } } }</code
 
       <section id="use-cases">
         <p class="eyebrow">Patterns</p>
-        <h2>Use cases</h2>
+        <h2>
+          Use cases<a class="section-link" href="#use-cases" aria-label="Link to “Use cases”">#</a>
+        </h2>
 
         <div class="use-cases">
           <article>
