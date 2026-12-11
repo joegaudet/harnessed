@@ -19,3 +19,4 @@ these floors:
 | `@harnessed-ts/gherkin`        | the adapter's runner: `@cucumber/cucumber` ≥ 10, `yadda` ≥ 3, …                                                             |
 | `@harnessed-ts/core/babel`     | Babel ≥ 7.24 < 8, with the decorator and TypeScript plugins                                                                 |
 | `@harnessed-ts/qunit`, `chai`  | `qunit` ≥ 2.19, `chai` ≥ 4                                                                                                  |
+| `@harnessed-ts/otel`           | `@opentelemetry/api` ≥ 1.0                                                                                                  |

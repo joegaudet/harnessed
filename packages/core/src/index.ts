@@ -41,6 +41,7 @@ export {
   registerShould,
   reportPassed,
   unwrapMethod,
+  wrapHarness,
 } from './should'
 export type {
   AssertionReporter,

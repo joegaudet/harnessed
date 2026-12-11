@@ -1168,6 +1168,11 @@ Then('the total is {string}', async ({ world }, total) =&gt; {
                 <code>await form.error.should.be.null()</code>, with retry under Cypress.
               </li>
               <li>
+                <strong><code>@harnessed-ts/otel</code></strong
+                >: a span recorder for tests of OpenTelemetry instrumentation, such as
+                <code>await spans.names.should.eql(['checkout.submit'])</code>. It needs no SDK.
+              </li>
+              <li>
                 <strong><code>@harnessed-ts/config</code></strong
                 >: one <code>harnessed.config.ts</code> for shared settings such as the test-id
                 attribute.

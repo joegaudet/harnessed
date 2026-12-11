@@ -1936,6 +1936,7 @@ config alone.
 | `@harnessed-ts/qunit`          | `assert.harness(x)` checks for QUnit and ember-qunit                                                                                                                                                                                |
 | `@harnessed-ts/should`         | `await form.error.should.be.null()` should-style assertions for every runner; `/bdd` adds Chai's full BDD vocabulary                                                                                                                |
 | `@harnessed-ts/chai`           | `expect(x).to.be.absent` and friends for Chai: Mocha, Cypress, WebdriverIO                                                                                                                                                          |
+| `@harnessed-ts/otel`           | a span recorder for tests of OpenTelemetry instrumentation, on `@opentelemetry/api` only: [its README](packages/otel/README.md)                                                                                                     |
 | `@harnessed-ts/page`           | `PageHarness`                                                                                                                                                                                                                       |
 | `@harnessed-ts/mock`           | API mocking: the handler model, response builders, API harnesses, factories, OpenAPI and GraphQL validation, HAR, MSW import; each driver's `/mock` entry registers its transport                                                   |
 | `@harnessed-ts/route`          | deprecated: re-exports `PageHarness` as `RouteHarness` for one release                                                                                                                                                              |
@@ -2017,6 +2018,7 @@ dependency, with these floors:
 | `@harnessed-ts/gherkin`        | the adapter's runner: `@cucumber/cucumber` ≥ 10, `yadda` ≥ 3, …                                                             |
 | `@harnessed-ts/core/babel`     | Babel ≥ 7.24 < 8, with the decorator and TypeScript plugins                                                                 |
 | `@harnessed-ts/qunit`, `chai`  | `qunit` ≥ 2.19, `chai` ≥ 4                                                                                                  |
+| `@harnessed-ts/otel`           | `@opentelemetry/api` ≥ 1.0                                                                                                  |
 
 ## Contributing
 

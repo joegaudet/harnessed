@@ -1,0 +1,5 @@
+export { recordSpans, SpanRecorder } from './recorder'
+export type { RecordSpansOptions } from './recorder'
+export type { ContextMode } from './context'
+export { traceparentOf, w3cPropagator } from './propagator'
+export type { RecordedEvent, RecordedLink, RecordedSpan } from './span'

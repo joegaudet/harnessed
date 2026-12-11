@@ -18,6 +18,7 @@
     { "path": "./packages/chai" },
     { "path": "./packages/should" },
     { "path": "./packages/qunit" },
+    { "path": "./packages/otel" },
     { "path": "./packages/ember" },
     { "path": "./packages/angular" },
     { "path": "./packages/route" },

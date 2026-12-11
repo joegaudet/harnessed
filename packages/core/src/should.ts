@@ -59,7 +59,11 @@ export function attachShould(fn: object, reading: Promise<unknown>, args: unknow
   wrappedBy(fn)?.attach(reading, args)
 }
 
-/** The harness as its constructor should return it: wrapped, once a wrapper is registered. */
+/**
+ * The harness as its constructor should return it: wrapped, once a wrapper is registered.
+ * `ScopedHarness` calls it. A recorder that has no host element, such as the span recorder of
+ * `@harnessed-ts/otel`, returns it from its base constructor to get `should` on each method.
+ */
 export function wrapHarness<T extends object>(harness: T): T {
   const slot = globals()
   const wrap = Object.hasOwn(slot, 'wrapHarness') ? slot.wrapHarness : undefined

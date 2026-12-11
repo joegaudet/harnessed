@@ -12,6 +12,7 @@ import {
   registerShould,
   resetConfig,
   ScopedHarness,
+  wrapHarness,
 } from '../src/index'
 import type { EnvConfig } from '../src/env'
 import { globals } from '../src/globals'
@@ -90,6 +91,13 @@ describe('should slot', () => {
     expect(wrapped).toEqual([form])
     expect(wrapped[0]).toBe(form)
     expect(form).toBeInstanceOf(Form)
+  })
+
+  it('wraps an object that is not a ScopedHarness the same way, through the public wrapHarness', () => {
+    const recorder = { names: async () => ['a'] }
+    expect(wrapHarness(recorder)).toBe(recorder)
+    registerHarnessWrapper(harness => new Proxy(harness, { get: () => 'wrapped' }))
+    expect(wrapHarness(recorder).names).toBe('wrapped')
   })
 })
 

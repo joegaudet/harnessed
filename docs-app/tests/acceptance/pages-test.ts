@@ -40,6 +40,7 @@ const PAGES = [
   'storybook-and-bdd/storybook.md',
   'storybook-and-bdd/gherkin.md',
   'tooling/eslint-plugin.md',
+  'tooling/span-recorder.md',
   'tooling/packages.md',
   'tooling/adding-a-driver.md',
   'tooling/requirements.md',
