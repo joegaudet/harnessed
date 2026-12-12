@@ -1,0 +1,20 @@
+{
+  "command": "npx @harnessed-ts/cli",
+  "config": "harnessed.json",
+  "path": "tests/harnessed",
+  "noun": "part",
+  "sources": [
+    { "package": "packages/ember", "items": { "ember": "index.ts", "ember-mock": "mock.ts" } },
+    { "package": "packages/qunit", "items": { "qunit": "index.ts" } },
+    { "package": "packages/chai", "items": { "chai": "index.ts" } }
+  ],
+  "notes": [
+    {
+      "text": "Import each copy in place of its @harnessed-ts package: for example, my-app/tests/harnessed/ember in place of @harnessed-ts/ember."
+    },
+    {
+      "unless": "@mswjs/interceptors",
+      "text": "If you copied ember-mock, install @mswjs/interceptors too. The copy needs it."
+    }
+  ]
+}
