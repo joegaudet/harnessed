@@ -14,7 +14,8 @@
     },
     {
       "unless": "@mswjs/interceptors",
-      "text": "If you copied ember-mock, install @mswjs/interceptors too. The copy needs it."
+      "items": ["ember-mock"],
+      "text": "Install @mswjs/interceptors too. The copy of ember-mock needs it."
     }
   ]
 }
